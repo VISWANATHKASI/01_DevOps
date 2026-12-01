@@ -31,6 +31,10 @@ passwd viswa
 # Check password status
 passwd -S viswa    # --> Displays whether the account has a password and its status.
 
+Status	Meaning
+P	Password is set
+L	Password is locked
+NP	No password is set
 
 # config ssh password authentication
 vi /etc/ssh/sshd_config
@@ -89,7 +93,7 @@ Note: to prevent accidentally locking yourself out.
 3. Only close the original session after confirming the new connection works
 
 # connect to ec2 instance
-ssh viswa@54.210.100.25 # enter password then promoted
+ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no viswa@54.210.100.25 # enter password then promoted
 
 
 # verify user
@@ -236,7 +240,7 @@ chmod 600 viswa
 chmod 644 viswa.pub
 
 # Display fingerprint
-ssh-keygen -lf viswa.pub
+ssh-keygen -lf viswa.pub -E sha256
 
 # Display public key
 cat viswa.pub
@@ -283,7 +287,7 @@ echo "$?"
 other --> error
 
 # to verify finger print
-ssh-keygen -lf /home/viswa/.ssh/authorized_keys
+ssh-keygen -lf /home/viswa/.ssh/authorized_keys -E sha256
 # Compare this fingerprint with the fingerprint generated on local machine
 # ssh-keygen -lf viswa.pub
 
