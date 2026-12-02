@@ -119,6 +119,11 @@ Save and exit.
 
 # Verify Sudo Permissions
 
+# Validate sudoers configuration
+visudo -c
+# expected output: /etc/sudoers: parsed OK
+
+
 #Switch to the viswa user:
 su - viswa
 
