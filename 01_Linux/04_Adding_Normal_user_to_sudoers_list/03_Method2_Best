@@ -4,6 +4,9 @@
 Better practice: use /etc/sudoers.d/
 Instead of editing /etc/sudoers directly, it's recommended to create a separate file:
 
+
+# Create separate sudoers file
+# visudo -f /etc/sudoers.d/viswa
 echo "viswa ALL=(ALL) ALL" | sudo tee /etc/sudoers.d/viswa
 sudo chmod 440 /etc/sudoers.d/viswa
 
