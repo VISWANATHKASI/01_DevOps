@@ -99,6 +99,11 @@ being executed, not the remote destination of an SSH connection.
 
 How to Configure Sudoers
 ========================
+
+# Take backup before editing
+cp -p /etc/sudoers /etc/sudoers.bak
+# -p – Preserves permissions, ownership and timestamps.
+
 # Open the Sudoers File
 # Always use visudo instead of directly editing /etc/sudoers.
 
