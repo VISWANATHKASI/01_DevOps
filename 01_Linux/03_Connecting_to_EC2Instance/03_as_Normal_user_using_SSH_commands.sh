@@ -93,7 +93,7 @@ Note: to prevent accidentally locking yourself out.
 3. Only close the original session after confirming the new connection works
 
 # connect to ec2 instance
-ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no viswa@54.210.100.25 # enter password then promoted
+ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no -p 22 -v viswa@54.210.100.25 # enter password then promoted
 
 
 # verify user
