@@ -108,6 +108,9 @@ sudo visudo
 
 viswa ALL=(ALL) ALL
 Save and exit.
+# Press Ctrl + O (Save).
+# Press Enter (Confirm filename).
+# Press Ctrl + X (Exit).
 
 # Verify Sudo Permissions
 
