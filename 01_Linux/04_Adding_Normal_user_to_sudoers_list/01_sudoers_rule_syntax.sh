@@ -31,10 +31,10 @@ ALL: Can execute any command.
 
 
 
-viswa ALL=(ALL) ALL	User                                                                   -->  viswa can run any command as any user.
-viswa ALL=(root) ALL	                                                                   -->  User viswa can run any command as root.
-viswa ALL=(ALL) /usr/bin/systemctl	                                                       -->  User viswa can run only systemctl as any user.
-viswa ALL=(root) /usr/bin/systemctl	                                                       -->  User viswa can run systemctl as root.
+viswa ALL=(ALL) ALL	                                                                       --> User viswa can run any command as any user.
+viswa ALL=(root) ALL	                                                                   --> User viswa can run any command as root.
+viswa ALL=(ALL) /usr/bin/systemctl	                                                       --> User viswa can run only systemctl as any user.
+viswa ALL=(root) /usr/bin/systemctl	                                                       --> User viswa can run systemctl as root.
 viswa ALL=(root) /usr/bin/systemctl restart nginx	                                       --> User viswa can restart nginx only.
 viswa ALL=(root) /usr/bin/systemctl restart nginx, /usr/bin/systemctl status nginx	       --> User viswa can restart nginx and check its status only.
 viswa ALL=(root) /usr/bin/journalctl	                                                   --> User viswa can run journalctl as root.
