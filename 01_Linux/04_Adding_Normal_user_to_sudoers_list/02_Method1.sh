@@ -93,6 +93,22 @@ su - viswa
 sudo -l
 
 
+
+
+Terminate existing sessions
+===========================
+# Check active sessions
+who
+
+
+# Terminate all sessions belonging to viswa
+loginctl terminate-user viswa    --> This terminates all processes and login sessions for viswa.
+
+
+
+
+
+
 Key Takeaways :
 =============
 1. The `wheel` group is commonly used to manage sudo privileges in RHEL-based Linux distributions.
