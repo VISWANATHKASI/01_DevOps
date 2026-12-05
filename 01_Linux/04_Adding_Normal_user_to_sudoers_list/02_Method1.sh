@@ -16,6 +16,7 @@ grep wheel /etc/sudoers
 # %wheel ALL=(ALL) ALL
 
 To enable it: Remove the `#` symbol:
+sudo visudo
 %wheel ALL=(ALL) ALL
 
 
