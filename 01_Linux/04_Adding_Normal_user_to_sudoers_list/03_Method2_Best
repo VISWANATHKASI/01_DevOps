@@ -31,6 +31,11 @@ sudo visudo -c
 
 To remove sudo access later, simply delete the file:
 ===================================================
+# take backup
+cp -p /etc/sudoers.d/viswa /etc/sudoers.d/viswa_05DEC2026.backup     --> this file config won't be applicable becoz file with a period (.) in its name
+
+
+
 sudo rm /etc/sudoers.d/viswa
 
 This approach is safer and easier to manage than modifying the main /etc/sudoers file.
@@ -102,6 +107,10 @@ sudo visudo -c
 
 To remove one user's access later, edit the file and delete that user's line.
 ============================================================================
+
+# take backup
+cp -p /etc/sudoers.d/devops-users /etc/sudoers.d/devops-users_05DEC2026.backup     --> this file config won't be applicable becoz file with a period (.) in its name
+
 
 sudo vi /etc/sudoers.d/devops-users
 
