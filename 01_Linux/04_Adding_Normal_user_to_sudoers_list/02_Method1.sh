@@ -15,9 +15,7 @@ grep wheel /etc/sudoers
 ### If the Rule Is Commented
 # %wheel ALL=(ALL) ALL
 
-
-To enable it:
-Remove the `#` symbol:
+To enable it: Remove the `#` symbol:
 %wheel ALL=(ALL) ALL
 
 
