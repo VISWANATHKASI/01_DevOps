@@ -21,6 +21,17 @@ sudo visudo
 
 
 Save and exit.
+# Press Ctrl + O (Save).
+# Press Enter (Confirm filename).
+# Press Ctrl + X (Exit).
+
+# Verify Sudo Permissions
+
+# Validate sudoers configuration
+visudo -c
+# expected output: /etc/sudoers: parsed OK
+
+
 
 
 ## 2. Add a User to the Wheel Group
