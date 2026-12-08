@@ -52,7 +52,7 @@ ls -lS   --> lists files in descending size order (largest first).
 ls -ln   --> print UID/GID instead od owner and group
 
 
-ls -m  --> file1, file2, file3, Documents, Downloads
+ls -m  --> format: file1, file2, file3, Documents, Downloads
 
 
 ls -Q   --> "file1.txt" "my document.txt" "test.log"
