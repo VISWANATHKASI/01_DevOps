@@ -3,6 +3,7 @@ touch file_name.txt  --> to create file , If the file already exists, it updates
 
 
 touch jenkins.txt docker.txt terraform.txt   --> to create multiple files
+touch {jenkins.txt,docker.txt,terraform.txt}
 
 
 touch flm{1..4}  --> to create multiple files with similar name
