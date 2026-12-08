@@ -9,13 +9,13 @@ find . -type f -name "*.log"  --> Only find regular files (not directories)
 find /home -type f -empty     --> to find empty files
 
 
-find . -type d -name "*log"   --> to find directory, It finds symbolic links whose names end in log
+find . -type d -name "*log"   --> to find directory, Finds directories whose names end with log (or match the *log pattern).
 find /home -type d -empty     --> to find empty directories
 
 
 find . -type l -name "*log"   --> to find Symbolic/Soft link
 readlink -f /var/lock            --> to know physical path of symbolic link
-find / -type l -exec readlink -f {} \; 2>/dev/null | sort | uniq -c | awk '$1 > 2'    --> to list files which has more than 2 symbolic links, 
+find / -type l -exec readlink -f {} \; 2>/dev/null | sort | uniq -c | awk '$1 > 2'    --> to list files which has more than 2 symbolic/soft links, 
                                                                                           readlink -f = resolve it to its final absolute path
 
 
@@ -43,9 +43,9 @@ find /home -group flm -type f -ls 2>/dev/null  --> to show details of files owne
 find . -perm 777    --> to search based on permissions
 
 
-find / -type f -size +100M   --> Find files by size more than 100M (e.g., larger than 100 MB)
-find / -type f -size -100M   --> Find files by size less than 100M 
-find / -type f -size  100M   --> Find files with exactly 100M 
+find / -type f -size +100M   --> Find files by size more than 100MiB (e.g., larger than 100 MiB)
+find / -type f -size -100M   --> Find files by size less than 100MiB 
+find / -type f -size  100M   --> Find files with exactly 100MiB 
 c → bytes
 k → KiB
 M → MiB
@@ -66,8 +66,8 @@ find /home -type f -atime -7  --> files accessed with in last 7 days
 find /home -type f -atime +7  --> files accessed more than 7 days ago
 
 
-find /home -type f -amin 30  --> files accessed with in 30 min
-find /home -type f -atime +30 --> files accessed more than 30 min ago
+find /home -type f -amin 30    # Access time rounded down to 30 minutes
+find /home -type f -amin +30   # Accessed at least 31 minutes ago
 
 
 find /home -type f -ctime 0     --> Finds files whose inode metadata/status changed within approximately the last 24 hours
@@ -120,7 +120,7 @@ done                                                    --> it will handle files
 find . -maxdepth 1 -type f -delete                      --> to delete all regular files in current directory
 
 
-find . -type f -not -path '*/.*'                        -->  -not -path  -> don't enter the path 
+find . -type f -not -path '*/.*'                        -->  -not -path  -> Excludes matching hidden paths from the output
 find /home/ec2-user -type d -name ".*" -prune -o -type f ! -name ".*" -print   --> -prune --> Skip those directories with .* (hidden folders)
 
 
@@ -139,7 +139,10 @@ xargs ls -l  --> effectively builds something like: ls -l /home/viswa/a.txt /hom
 find . -type f -exec grep -l "search_string" {} \;   --> Combine find with grep to search file contents , -l -> Only print the filename, not the matching line.
                           -Hn                        --> -H    → print filename , -n    → print line number
                                                      --> {} represents each file found by find
-                                                     --> \; Marks the end of the -exec command
+                                                     --> \; Marks the end of the -exec command , \; → Runs the command separately for each file.
+or
+find . -type f -exec grep -l "search_string" {} +    --> + → Passes multiple filenames to each command invocation, reducing executions.
+
 
 explanation:
 ============
