@@ -9,7 +9,7 @@ find . -type f -name "*.log"  --> Only find regular files (not directories)
 find /home -type f -empty     --> to find empty files
 
 
-find . -type d -name "*log"   --> to find directory
+find . -type d -name "*log"   --> to find directory, It finds symbolic links whose names end in log
 find /home -type d -empty     --> to find empty directories
 
 
@@ -76,8 +76,9 @@ find /home -type f -ctime -7    --> within 7 days
 find /home -type f -ctime +7    --> more than 7 days
 
 
-find /home -type f -cmin -30  --> within 30 min
-find /home -type f -cmin -30  --> more than 30 min ago
+find /home -type f -cmin -30   # Changed within the last 30 minutes
+find /home -type f -cmin +30   # Changed more than 30 minutes ago
+
 
 find /home/viswa -type f \( -name "*.log" -a -size +1M \)        -->  -a  -> AND conditin
 find /home/viswa -type f \( -name "*.log" -o -name "*.txt" \)    -->  -o  -> OR  condition
