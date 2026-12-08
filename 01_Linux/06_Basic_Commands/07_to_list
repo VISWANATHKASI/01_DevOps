@@ -10,7 +10,7 @@ ll
 
 
 ls -a   -->  Show all files, including hidden files (starting with .).
-ls -A   -->  without . & ..
+ls -A   -->  without . & ..  --> Show all hidden files, but exclude . (current directory) and .. (parent directory).
 
 
 ls -lh  -->  Long listing with human-readable file sizes (KB, MB, GB).
