@@ -40,44 +40,45 @@ find / -gid 1002 -type f 2>/dev/null      --> to serach using group id
 find /home -group flm -type f -ls 2>/dev/null  --> to show details of files owned by group
 
 
-find . -perm 777    --> to search based on permissions
+find . -perm 777    --> Finds files and directories with exactly 777 permissions
 
 
 find / -type f -size +100M   --> Find files by size more than 100MiB (e.g., larger than 100 MiB)
 find / -type f -size -100M   --> Find files by size less than 100MiB 
-find / -type f -size  100M   --> Find files with exactly 100MiB 
+find / -type f -size  100M   --> -size 100M does not guarantee exactly 100 MiB because GNU find rounds sizes up to the specified unit.
+find / -type f -size 104857600c  --> This finds files whose size is exactly 100 MiB (104,857,600 bytes).
 c → bytes
 k → KiB
 M → MiB
 G → GiB
 
 
-find /path/to/search -type f -mtime 0     --> Modified within the last 24 hours
-find /path/to/search -type f -mtime -7    --> files modified within last 7 days
-find /path/to/search -type f -mtime +7    --> Files modified more than 7 days ago
+find /path/to/search -type f -mtime 0     --> Modified less than 24 hours ago
+find /path/to/search -type f -mtime -7    --> Modified less than 7 days ago
+find /path/to/search -type f -mtime +7    --> Modified at least 8 days ago
 
 
-find /path/to/search -type f -mmin -30    --> files modified within last 30 min
-find /path/to/search -type f -mmin +30    --> Files modified more than 30 min ago
+find /path/to/search -type f -mmin -30    --> Modified less than 30 minutes ago
+find /path/to/search -type f -mmin +30    --> Modified at least 31 minutes ago
 
 
-find /home -type f -atime 0  --> files accessed with in 24 hrs
-find /home -type f -atime -7  --> files accessed with in last 7 days
-find /home -type f -atime +7  --> files accessed more than 7 days ago
+find /home -type f -atime 0    # Accessed less than 24 hours ago
+find /home -type f -atime -7   # Accessed less than 7 days ago
+find /home -type f -atime +7   # Accessed at least 8 days ago
 
 
 find /home -type f -amin 30    # Access time rounded down to 30 minutes
 find /home -type f -amin +30   # Accessed at least 31 minutes ago
 
 
-find /home -type f -ctime 0     --> Finds files whose inode metadata/status changed within approximately the last 24 hours
+find /home -type f -ctime 0     --> Finds files whose inode/status change time was less than 24 hours ago
 For example, changing: permissions , ownership, link count, file contents can update ctime.
 find /home -type f -ctime -7    --> within 7 days
-find /home -type f -ctime +7    --> more than 7 days
+find /home -type f -ctime +7    --> # At least 8 days ago
 
 
 find /home -type f -cmin -30   # Changed within the last 30 minutes
-find /home -type f -cmin +30   # Changed more than 30 minutes ago
+find /home -type f -cmin +30   # Changed at least 31 minutes ago.
 
 
 find /home/viswa -type f \( -name "*.log" -a -size +1M \)        -->  -a  -> AND conditin
@@ -137,11 +138,10 @@ xargs ls -l  --> effectively builds something like: ls -l /home/viswa/a.txt /hom
 
 
 find . -type f -exec grep -l "search_string" {} \;   --> Combine find with grep to search file contents , -l -> Only print the filename, not the matching line.
-                          -Hn                        --> -H    → print filename , -n    → print line number
+                          -Hn                   +    --> -H    → print filename , -n    → print line number
                                                      --> {} represents each file found by find
                                                      --> \; Marks the end of the -exec command , \; → Runs the command separately for each file.
-or
-find . -type f -exec grep -l "search_string" {} +    --> + → Passes multiple filenames to each command invocation, reducing executions.
+                                                     --> + → Passes multiple filenames to each command invocation, reducing executions.
 
 
 explanation:
