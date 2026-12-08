@@ -6,6 +6,7 @@ ls /var   --> to list the directories and files in var directory
 
 
 ls -l   --> to list in long format
+ll
 
 
 ls -a   -->  Show all files, including hidden files (starting with .).
@@ -15,16 +16,13 @@ ls -A   -->  without . & ..
 ls -lh  -->  Long listing with human-readable file sizes (KB, MB, GB).
 
 
-ls -t   --> to list in timely order
+ls -t   --> Sorts by modification time, newest first, not simply "timely order."
 
 
 ls -r   --> to list in reverse order
 
 
 ls -ltr  --> to list in long, timely and reverse order
-
-
-ll --> long list
 
 
 ls -R  --> Recursively list all directories and subdirectories.
@@ -39,7 +37,13 @@ ls -i   --> to know inode number
 ls -1  -->  Display one file per line.
 
 
-ls -lS   --> sort by size
+ls -F  --> Identify file types
+
+
+ls -lu   --> Displays the last access time and sorts by access time (newest first)
+
+
+ls -lS   --> lists files in descending size order (largest first).
 
 
 ls -ln   --> print UID/GID instead od owner and group
