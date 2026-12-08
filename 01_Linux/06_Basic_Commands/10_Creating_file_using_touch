@@ -1,5 +1,5 @@
 
-touch file_name.txt  --> to create file
+touch file_name.txt  --> to create file , If the file already exists, it updates its access and modification timestamps.
 
 
 touch jenkins.txt docker.txt terraform.txt   --> to create multiple files
