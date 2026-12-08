@@ -43,7 +43,9 @@ ls -F  --> Identify file types
 @ → Symbolic link
 
 
-ls -lu   --> Displays the last access time and sorts by access time (newest first)
+ls -lu     # Displays last access time in long listing; default sorting is by name.
+ls -ult    # Sorts by access time, newest first.
+ls -ultr   # Sorts by access time, oldest first.
 
 
 ls -lS   --> lists files in descending size order (largest first).
