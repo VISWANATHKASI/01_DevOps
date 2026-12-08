@@ -38,6 +38,9 @@ ls -1  -->  Display one file per line.
 
 
 ls -F  --> Identify file types
+/ → Directory
+* → Executable file
+@ → Symbolic link
 
 
 ls -lu   --> Displays the last access time and sorts by access time (newest first)
