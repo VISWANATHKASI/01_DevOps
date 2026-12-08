@@ -4,7 +4,7 @@ pwd   --> to know present working directory
 
 ex: /home/viswa/logs  →  /var/log
 
-pwd -L /home/viswa/logs    --> expected output: /home/viswa/logs
+cd /home/viswa/logs
+pwd -L    --> expected output: /home/viswa/logs
 
-
-pwd -P /home/viswa/logs    --> expected output: /var/log
+pwd -P     --> expected output: /var/log
