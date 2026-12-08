@@ -2,7 +2,9 @@
 pwd   --> to know present working directory
 
 
-pwd -L  --> Logical path, preserves symlink path
+ex: /home/viswa/logs  →  /var/log
+
+pwd -L /home/viswa/logs    --> expected output: /home/viswa/logs
 
 
-pwd -P  -->  To see the physical path of directory for symlink
+pwd -P /home/viswa/logs    --> expected output: /var/log
