@@ -12,6 +12,9 @@ touch flm{1..4}  --> to create multiple files with similar name
 touch env_{dev,sit,uat,prod}    --> it will create files env_dev, env_sit, env_uat, env_prod.
 
 
+touch folder1/folder2/{jenkins.txt,docker.txt,terraform.txt}    --> it will create files if folder1 and folder2 already exists
+
+
 find . -maxdepth 1 -type f            --> to find all regular files in current directory
 
 
