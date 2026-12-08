@@ -9,6 +9,9 @@ mkdir {balu,mustafa,krishna}
 mkdir flm{1..5}  --> to create multiple folders
 
 
+mkdir env_{dev,uat,prod}   --> to create multiple folders with env_
+
+
 mkdir -p folder1/folder2/folder3   --> to create folder inside folder at a time
 
 
