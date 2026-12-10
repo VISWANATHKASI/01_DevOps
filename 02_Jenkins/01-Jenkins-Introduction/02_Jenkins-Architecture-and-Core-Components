@@ -1,0 +1,141 @@
+
+High-level Jenkins architecture :
+-------------------------------
+--> A Jenkins installation has a central coordinating component called the controller. The controller provides the web interface, stores configuration, 
+    schedules work, and coordinates execution. Work can run on the controller itself in simple or test setups, or on separate agents in a distributed setup.
+
+
+Users / Developers
+        |
+        v
++---------------------------+
+|     Jenkins Controller    |
+|---------------------------|
+| UI                        |
+| Configuration             |
+| Build Queue               |
+| Scheduling                |
+| Build Records              |
++---------------------------+
+        |
+        | Assigns work to
+        |
+   +----+----------------+
+   |                     |
+   v                     v
++-------------+     +-------------+
+|   Agent A   |     |   Agent B   |
+|-------------|     |-------------|
+| Executors   |     | Executors   |
+| Workspace   |     | Workspace   |
+| Runs Steps  |     | Runs Steps  |
++-------------+     +-------------+
+
+
+Controller:
+----------
+1. Hosts the Jenkins web interface and core configuration.
+2. Stores job and pipeline configuration, credentials metadata, and build records.
+3. Accepts triggers and places runnable work into a queue.
+4. Schedules work on eligible execution capacity.
+5. Collects results and presents logs and build status.
+
+Operational note: protect the controller, keep it backed up, restrict administrative access, and avoid unnecessary heavy workloads on it in production environments.
+=================
+
+
+Agent (formerly commonly called slave):
+-------------------------------------
+1. Agents provide execution capacity separate from the controller.
+2. Different agents can have different operating systems or installed tools.
+3. A job can be restricted to agents with suitable labels or capabilities.
+4. An agent may be permanent or created dynamically by an infrastructure provider
+
+
+Executors:
+---------
+--> An executor is a slot on a node (controller or agent) that can run one task at a time. If a node has two available executors, it can generally 
+    run two tasks concurrently, assuming resources and scheduling rules allow it.
+
+
+Nodes and labels:
+----------------
+--> A node is a machine or environment that Jenkins can use to run work. The controller is also represented as a node in Jenkins concepts. 
+--> A label is a descriptive tag used to select where a job or pipeline should run
+
+
+Job / project:
+-------------
+--> A job (also called a project in parts of the UI) is a configured unit of work in Jenkins. It contains instructions about what to run, when to run, 
+    where it may run, and how to handle results.
+
+
+Build:
+-----
+--> A build is one execution of a job or pipeline. Each run receives a build number and has a result or state. Jenkins keeps build history so you can 
+    inspect previous runs, logs, duration, and other recorded information.
+
+
+Workspace:
+---------
+--> A workspace is a directory on the node where Jenkins runs a job's steps. It may contain checked-out files, generated outputs, temporary files, and 
+    test results. 
+--> Workspaces are associated with a job and node, but should not be treated as permanent storage.
+--> A later build may reuse a workspace, clean it, or run on a different agent with a different workspace.
+
+
+Queue and scheduling:
+--------------------
+--> When a job is triggered, Jenkins may place it in the build queue. It waits until Jenkins can assign it to an eligible node with an available executor 
+    and the required conditions. Queue time is not the same as build execution time.
+
+
+Plugins:
+-------
+--> Plugins extend Jenkins with additional capabilities. Jenkins core provides the base platform; plugins add features such as integrations, extra job types, 
+    credentials providers, user interfaces, and reporting.
+
+
+Credentials:
+-----------
+--> Credentials are stored securely by Jenkins and can be made available to jobs when required. Examples include passwords, secret text, SSH private keys, and tokens. 
+--> Do not hard-code secrets in a Jenkinsfile, shell command, or source repository. Learn credential scopes and safe use in the later security module.
+
+
+Configuration and home directory:
+--------------------------------
+--> Jenkins maintains a home directory (commonly referred to as JENKINS_HOME) containing important configuration and state, including job configuration, 
+    build records, plugin data, and other controller data. Its location depends on how Jenkins is installed and configured.
+
+
+knowledge check:
+---------------
+1. What is the role of the Jenkins controller?
+Ans: The controller hosts the UI and configuration, receives triggers, queues and schedules work, and records results.
+
+2. What is an agent?
+Ans: An agent is an execution environment that runs work assigned by the controller.
+
+3. What does an executor represent?
+Ans: An executor is a slot that can run one task at a time on a node.
+
+4. What is the difference between a node and a label?
+Ans: A node is an execution machine/environment; a label is a tag used to select suitable nodes.
+
+5. What is a Jenkins job?
+Ans: A job is a configured unit of automation.
+
+6. What is a build?
+Ans: A build is one run of a job or pipeline.
+
+7. What is a workspace?
+Ans: A workspace is the job's working directory on the node where its steps execute.
+
+8. What is the build queue?
+Ans: The queue holds work waiting for scheduling conditions and execution capacity.
+
+9. Why are plugins used, and what risks can they introduce?
+Ans: Plugins add capabilities, but can create maintenance, security, and compatibility risks.
+
+10. What is JENKINS_HOME used for?
+Ans: JENKINS_HOME stores important Jenkins state such as configuration, job data, build records, and plugin data.
