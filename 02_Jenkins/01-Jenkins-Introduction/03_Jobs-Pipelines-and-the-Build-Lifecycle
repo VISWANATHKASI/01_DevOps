@@ -1,0 +1,136 @@
+
+Job types:
+----------
+Freestyle Project    -->  Configure a job through the Jenkins UI with build steps and settings. --> Simple jobs and learning basic Jenkins behavior.
+Pipeline             -->  Define a workflow as code, usually in a Jenkinsfile.                  --> Multi-stage workflows that need version control and repeatability.
+Multibranch Pipeline -->  Discover branches containing pipeline definitions and create branch-specific runs. --> Teams that maintain pipeline code across multiple branches.
+Folder               -->  Group related jobs and apply organization or permissions.             --> Keeping a large Jenkins instance organized.
+
+
+
+Freestyle project:
+-----------------
+--> A Freestyle project is configured mainly through the Jenkins web interface. You provide a project name and configure settings such as source control, 
+    build triggers, build environment, build steps, and post-build actions (the exact sections depend on installed plugins).
+
+Create Freestyle Project
+          |
+          v
+Configure When It Runs
+          |
+          v
+Configure Source / Workspace (if needed)
+          |
+          v
+Add Build Steps
+          |
+          v
+Configure Post-Build Actions
+          |
+          v
+Save
+          |
+          v
+Click Build Now
+          |
+          v
+Inspect Console Output
+
+
+
+Pipeline:
+--------
+--> A Pipeline defines an automated process as a sequence of steps. A pipeline can contain stages such as checkout, build, test, package, and release. 
+--> Stages help people understand the workflow and see where it succeeded or failed.
+--> A Jenkinsfile is a text file that defines a Pipeline. It is commonly stored alongside application code in source control.
+
+Pipeline
+|
++-- Stage: Checkout
+| +-- Step: obtain project files
+|
++-- Stage: Build
+| +-- Step: run build command
+|
++-- Stage: Test
+| +-- Step: run automated tests
+|
++-- Stage: Package
++-- Step: create output artifact
+
+
+Declarative and Scripted Pipeline:
+---------------------------------
+Declarative Pipeline: a structured syntax with a defined layout. It is generally easier for beginners to read and is commonly recommended as the starting point.
+
+Scripted Pipeline: a more flexible, Groovy-based approach that gives more direct programming control. It can be powerful but requires stronger programming understanding.
+
+
+Core Pipeline vocabulary:
+------------------------
+pipeline      -->  The top-level definition of a Declarative Pipeline.
+agent         -->  Specifies where the pipeline or a stage should execute.
+stage         -->  A named section representing a major phase of the workflow.
+steps         -->  The individual actions executed within a stage.
+Jenkinsfile   -->  A file containing the Pipeline definition.
+post          -->  A Declarative Pipeline section for actions based on the run outcome or completion.
+environment   -->  A section used to define environment variables for pipeline execution.
+parameters    -->  Inputs supplied when starting a parameterized run.
+when          -->  A condition used to control whether a stage should run.
+
+
+Triggers:
+--------
+--> A trigger starts a job or pipeline.
+1. Manual: a user starts the run from Jenkins.
+2. Scheduled: Jenkins starts a run according to a time-based schedule.
+3. Source-change notification: a repository or integration notifies Jenkins that code changed.
+4. Upstream/downstream: one job starts another job after a defined event or result.
+
+
+Parameters:
+----------
+--> Parameters let a user provide input when starting a job. For example, a parameter might select a test environment or choose a release version.
+
+
+Console output and logs:
+-----------------------
+--> Console output is the run's text log. It is one of the first places to investigate when a build fails
+
+
+Artifacts and reports:
+---------------------
+--> Artifacts are files produced by a run and retained by Jenkins when configured. Examples include packaged application files, test reports, and generated documentation.
+
+
+Knowledge Check:
+---------------
+1. What is a Freestyle project?
+Ans: A job configured mainly through Jenkins UI settings, build steps, and post-build actions.
+
+2. What is a Pipeline?
+Ans: A defined sequence of automation steps organized into stages.
+
+3. What is a Jenkinsfile and where is it commonly stored?
+Ans: A text file containing a Pipeline definition, commonly stored with the project in source control.
+
+4. What is the difference between a stage and a step?
+Ans: A stage is a named phase; a step is an individual action within that phase.
+
+5. What does an agent declaration control?
+Ans: It specifies where the pipeline or stage should execute.
+
+6. Name four ways a job can be triggered.
+Ans: Manual start, schedule, source-change notification, and upstream/downstream trigger.
+
+7. What are parameters used for?
+Ans: They provide user-supplied inputs to a run.
+
+8. Where should you look first when a build fails?
+Ans: Inspect the Console Output and identify the first meaningful error and the stage/command involved.
+
+9. What is an archived artifact?
+Ans: A file intentionally retained by Jenkins as an output of a particular run.
+
+10. Why is Pipeline-as-code useful?
+Ans: It makes workflow changes reviewable, versioned, repeatable, and easier to share.
