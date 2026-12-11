@@ -61,8 +61,13 @@ sudo systemctl start custom-tmp.service
 
 # verify
 findmnt /tmp
+
+sudo umount -v /tmp
+
+findmnt /tmp
 df -h /tmp
 ls -ld /tmp
+
 
 sudo systemctl restart jenkins.service
 
