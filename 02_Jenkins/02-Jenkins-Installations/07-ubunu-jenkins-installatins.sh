@@ -19,18 +19,18 @@ echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
   /etc/apt/sources.list.d/jenkins.list > /dev/null
 apt-get update -y
 apt-get install -y jenkins
-cat > /tmp/jenkins-service <<'EOF'
-jenkins ALL=(root) NOPASSWD: /usr/bin/systemctl start jenkins, /usr/bin/systemctl stop jenkins, /usr/bin/systemctl restart jenkins, /usr/bin/systemctl status jenkins, /usr/bin/systemctl status jenkins --no-pager, /usr/bin/systemctl enable jenkins, /usr/bin/systemctl disable jenkins, /usr/bin/systemctl is-enabled jenkins, /usr/bin/systemctl is-active jenkins
-EOF
-chmod 440 /tmp/jenkins-service
-visudo -cf /tmp/jenkins-service
-install -o root -g root -m 0440 /tmp/jenkins-service /etc/sudoers.d/jenkins-service
-rm -f /tmp/jenkins-service
-sudo -u jenkins sudo /usr/bin/systemctl start jenkins
-sudo -u jenkins sudo /usr/bin/systemctl enable jenkins
-sudo -u jenkins sudo /usr/bin/systemctl status jenkins --no-pager
-sudo -u jenkins sudo /usr/bin/systemctl is-enabled jenkins
-sudo -u jenkins sudo /usr/bin/systemctl is-active jenkins
+#cat > /tmp/jenkins-service <<'EOF'
+#jenkins ALL=(root) NOPASSWD: /usr/bin/systemctl start jenkins, /usr/bin/systemctl stop jenkins, /usr/bin/systemctl restart jenkins, /usr/bin/systemctl status jenkins, /usr/bin/systemctl status jenkins --no-pager, /usr/bin/systemctl enable jenkins, /usr/bin/systemctl disable jenkins, /usr/bin/systemctl is-enabled jenkins, /usr/bin/systemctl is-active jenkins
+#EOF
+#chmod 440 /tmp/jenkins-service
+#visudo -cf /tmp/jenkins-service
+#install -o root -g root -m 0440 /tmp/jenkins-service /etc/sudoers.d/jenkins-service
+#rm -f /tmp/jenkins-service
+/usr/bin/systemctl start jenkins
+/usr/bin/systemctl enable jenkins
+/usr/bin/systemctl status jenkins --no-pager
+/usr/bin/systemctl is-enabled jenkins
+/usr/bin/systemctl is-active jenkins
 
 
 
