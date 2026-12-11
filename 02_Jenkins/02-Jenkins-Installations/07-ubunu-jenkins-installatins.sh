@@ -21,6 +21,26 @@ systemctl daemon-reload
 sudo -u jenkins sudo /usr/bin/systemctl start jenkins
 sudo -u jenkins sudo /usr/bin/systemctl enable jenkins
 sudo -u jenkins sudo /usr/bin/systemctl status jenkins --no-pager
+sudo -u jenkins sudo /usr/bin/systemctl is-enabled jenkins
+sudo -u jenkins sudo /usr/bin/systemctl is-active jenkins
+
+
+
+
+# Check the Jenkins process
+ps -ef | grep -i jenkins
+
+# Check Jenkins port 8080
+sudo ss -lntp | grep 8080
+
+# Inspect the service definition
+sudo systemctl cat jenkins
+
+# Check recent logs:
+sudo journalctl -u jenkins -n 50
+
+# Follow live logs:
+sudo journalctl -u jenkins -f
 
 
 --------------------------------------------------------------------------------------------------
