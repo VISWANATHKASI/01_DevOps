@@ -30,7 +30,7 @@ sudo -u jenkins sudo /usr/bin/systemctl start jenkins
 sudo -u jenkins sudo /usr/bin/systemctl enable jenkins
 sudo -u jenkins sudo /usr/bin/systemctl status jenkins --no-pager
 sudo -u jenkins sudo /usr/bin/systemctl is-enabled jenkins
-sudo -u jenkins sudo /usr/bin/systemctl is-active jenkins || sleep 10
+sudo -u jenkins sudo /usr/bin/systemctl is-active jenkins
 
 
 
