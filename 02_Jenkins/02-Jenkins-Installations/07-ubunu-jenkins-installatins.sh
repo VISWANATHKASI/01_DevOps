@@ -10,8 +10,7 @@ if [ "$EUID" -ne 0 ]; then
 fi
 
 apt-get update
-apt-get install wget git -y
-apt-get install -y fontconfig openjdk-21-jre
+apt-get install -y wget git fontconfig openjdk-21-jre
 mkdir -p /etc/apt/keyrings
 wget -O /etc/apt/keyrings/jenkins-keyring.asc \
   https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
@@ -31,11 +30,12 @@ sudo -u jenkins sudo /usr/bin/systemctl start jenkins
 sudo -u jenkins sudo /usr/bin/systemctl enable jenkins
 sudo -u jenkins sudo /usr/bin/systemctl status jenkins --no-pager
 sudo -u jenkins sudo /usr/bin/systemctl is-enabled jenkins
-sudo -u jenkins sudo /usr/bin/systemctl is-active jenkins
+sudo -u jenkins sudo /usr/bin/systemctl is-active jenkins || sleep 10
 
 
 
-
+Verify after jenkins installation
+=================================
 # echo "Java Version:"
 java -version
 
@@ -54,6 +54,14 @@ sudo ss -lntp | grep 8080
 # Validate sudoers configuration
 sudo visudo -cf /etc/sudoers.d/jenkins-service
 
+# Check Jenkins service status
+sudo systemctl status jenkins --no-pager
+
+# Check Jenkins startup status
+sudo systemctl is-enabled jenkins
+
+# Check Jenkins active status
+sudo systemctl is-active jenkins
 
 
 Run below when troubleshooting
