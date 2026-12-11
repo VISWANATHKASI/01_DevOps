@@ -14,7 +14,7 @@ sudo wget -O /etc/yum.repos.d/jenkins.repo \
     https://pkg.jenkins.io/rpm-stable/jenkins.repo
 rpm --import \
     https://pkg.jenkins.io/rpm-stable/jenkins.io-2026.key
-dnf makecache
+dnf makecache -y
 dnf install -y jenkins
 #cat > /tmp/jenkins-service <<'EOF'
 #jenkins ALL=(root) NOPASSWD: /usr/bin/systemctl start jenkins, /usr/bin/systemctl stop jenkins, /usr/bin/systemctl restart jenkins, /usr/bin/systemctl status jenkins, /usr/bin/systemctl status jenkins --no-pager, /usr/bin/systemctl enable jenkins, /usr/bin/systemctl disable jenkins, /usr/bin/systemctl is-enabled jenkins, /usr/bin/systemctl is-active jenkins
