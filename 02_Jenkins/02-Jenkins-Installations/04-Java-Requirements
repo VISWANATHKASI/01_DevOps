@@ -22,29 +22,8 @@ nproc
 # Check hostname:
 hostname
 
-# Check CPU information
-lscpu
-
-# Check disk partitions
-lsblk
-
-# Check mounted filesystems
-mount | column -t
-
-# Check uptime
-uptime
-
-# Check running processes
-ps -ef
-
-# Monitor processes
-top
-
-# Check kernel version
-uname -r
-
-# Check IP addresses
-ip addr
+# verify java version
+java -version
 
 # Check network listening ports
 sudo ss -tulnp
