@@ -42,9 +42,6 @@ java -version
 # echo "Jenkins Version:"
 jenkins --version
 
-# Check the Jenkins process
-ps -ef | grep -i jenkins
-
 # Check Jenkins process owner
 ps -eo user,pid,cmd | grep '[j]enkins'
 
