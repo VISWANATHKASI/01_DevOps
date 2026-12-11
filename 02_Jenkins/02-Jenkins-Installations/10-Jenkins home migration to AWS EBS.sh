@@ -7,7 +7,8 @@ systemctl is-active jenkins
 # Expected: inactive
 
 # Identify and prepare EBS
-lsblk -f
+# lsblk -f
+lsblk -o NAME,SIZE,FSTYPE,UUID,MOUNTPOINTS
 # Expected example: nvme1n1     ext4         4dff3227-e926-4d4b-8d77-523e12fcd65a
 
 # Check its UUID:
@@ -91,6 +92,11 @@ findmnt /var/lib/jenkins
 sudo du -sh /var/lib/jenkins
 # Expected : 2.1G    /var/lib/jenkins
 
+# provide Jenkins directory ownership & verify
+sudo chown jenkins:jenkins /var/lib/jenkins
+ls -ld /var/lib/jenkins
+# Expected: jenkins jenkins
+
 # Configure automatic mounting using fstab
 sudo cp -a /etc/fstab /etc/fstab.backup 
 sudo grep -qxF "UUID=4dff3227-e926-4d4b-8d77-523e12fcd65a /var/lib/jenkins ext4 defaults,nofail 0 2" /etc/fstab || echo "UUID=4dff3227-e926-4d4b-8d77-523e12fcd65a /var/lib/jenkins ext4 defaults,nofail 0 2" | sudo tee -a /etc/fstab
@@ -107,13 +113,10 @@ sudo systemctl cat jenkins
 # Reload systemd:
 sudo systemctl daemon-reload
 
-# Verify permissions
-ls -ld /var/lib/jenkins
-# Expected ownership: drwxr-xr-x ... jenkins jenkins ... /var/lib/jenkins
-# sudo chown -R jenkins:jenkins /var/lib/jenkins
 
 # Validate and start Jenkins
 # Validate fstab:
+sudo findmnt --verify --verbose
 sudo mount -a
 # Check EBS:
 findmnt /var/lib/jenkins
@@ -125,7 +128,7 @@ df -hT /var/lib/jenkins
 sudo reboot
 
 # After reconnecting through SSH
-sudo mount -a
+# sudo mount -a  --> no need to run this becoz Verify that EBS was automatically mounted during reboot.
 mountpoint /var/lib/jenkins
 # Expected: /var/lib/jenkins is a mountpoint
 findmnt /var/lib/jenkins
@@ -133,8 +136,8 @@ findmnt /var/lib/jenkins
 
 df -hT /var/lib/jenkins
 
-# Start Jenkins:
-sudo systemctl start jenkins
+# Start Jenkins: Jenkins should have been restarted after reboot since jenkins is enabled
+# sudo systemctl start jenkins
 
 # Check service:
 sudo systemctl status jenkins --no-pager -l
