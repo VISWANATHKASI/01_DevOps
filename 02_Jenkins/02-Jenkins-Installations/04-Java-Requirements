@@ -1,11 +1,12 @@
 
 Understand Java and Jenkins:
----------------------------
+===========================
 Jenkins is a Java-based application. It needs a supported Java runtime to start and execute.
 
 
+
 Connect to your EC2 instance using SSH:
---------------------------------------
+======================================
 # Check your operating system, linux version
 cat /etc/os-release
 
@@ -22,8 +23,9 @@ nproc
 hostname
 
 
+
 Check whether Java is installed:
--------------------------------
+===============================
 java -version                 --> find java version
 which java                    --> Check Java location
 readlink -f "$(which java)"   --> Find the actual executable
@@ -31,7 +33,7 @@ readlink -f "$(which java)"   --> Find the actual executable
 
 
 Install Java 21
----------------
+===============
 # Ubuntu / Debian
 sudo apt update
 sudo apt install -y fontconfig openjdk-21-jre
