@@ -1,0 +1,15 @@
+
+visudo
+
+#add below line
+jenkins ALL=(ALL) NOPASSWD: ALL
+
+
+
+Jenkins home directory:
+======================
+/var/lib/jenkins   --> jenkins home directory
+
+/var/lib/jenkins/jobs  --> pipeline/job details
+
+/var/lib/jenkins/workspace   --> repository for pipeline/job
