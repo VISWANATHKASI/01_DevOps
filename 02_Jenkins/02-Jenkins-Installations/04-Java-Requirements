@@ -1,0 +1,49 @@
+
+Understand Java and Jenkins:
+---------------------------
+Jenkins is a Java-based application. It needs a supported Java runtime to start and execute.
+
+
+Connect to your EC2 instance using SSH:
+--------------------------------------
+# Check your operating system, linux version
+cat /etc/os-release
+
+# Check RAM:
+free -h
+
+# Check disk space:
+df -h
+
+# Check CPU cores:
+nproc
+
+# Check hostname:
+hostname
+
+
+Check whether Java is installed:
+-------------------------------
+java -version                 --> find java version
+which java                    --> Check Java location
+readlink -f "$(which java)"   --> Find the actual executable
+
+
+
+Install Java 21
+---------------
+# Ubuntu / Debian
+sudo apt update
+sudo apt install -y fontconfig openjdk-21-jre
+java -version
+
+# Amazon Linux 2023 / RHEL family
+sudo dnf search java-21                            --> search for the available Java 21 package
+sudo dnf install -y java-21-amazon-corretto        --> install if Amazon Corretto 21 is available
+
+# Verify
+java -version
+which java
+readlink -f "$(which java)"
+
+
