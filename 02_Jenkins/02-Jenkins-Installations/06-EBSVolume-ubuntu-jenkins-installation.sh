@@ -500,3 +500,34 @@ echo "Jenkins Enabled:"
 systemctl is-enabled jenkins
 
 echo "=========================================="
+
+
+
+
+================================================================================
+
+Verifcation after jenkins installation:
+=======================================
+
+lsblk -f
+
+findmnt /var/lib/jenkins
+
+df -h /var/lib/jenkins
+
+ls -lah /var/lib/jenkins
+
+systemctl status jenkins
+
+systemctl is-enabled jenkins
+
+systemctl is-active jenkins
+
+
+
+
+
+
+
+
+
