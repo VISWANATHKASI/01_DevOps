@@ -1,6 +1,5 @@
 #!/bin/bash
 set -euxo pipefail
-export DEBIAN_FRONTEND=noninteractive
 
 # Verify root privileges
 if [ "$EUID" -ne 0 ]; then
@@ -8,16 +7,15 @@ if [ "$EUID" -ne 0 ]; then
     exit 1
 fi
 
-apt-get update
-apt-get install -y wget git fontconfig openjdk-21-jre
-mkdir -p /etc/apt/keyrings
-wget -O /etc/apt/keyrings/jenkins-keyring.asc \
-  https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
-echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
-  https://pkg.jenkins.io/debian-stable binary/ | tee \
-  /etc/apt/sources.list.d/jenkins.list > /dev/null
-apt-get update -y
-apt-get install -y jenkins
+dnf update -y
+dnf install -y wget git fontconfig java-21-amazon-corretto
+java -version
+sudo wget -O /etc/yum.repos.d/jenkins.repo \
+    https://pkg.jenkins.io/rpm-stable/jenkins.repo
+rpm --import \
+    https://pkg.jenkins.io/rpm-stable/jenkins.io-2026.key
+dnf makecache
+dnf install -y jenkins
 #cat > /tmp/jenkins-service <<'EOF'
 #jenkins ALL=(root) NOPASSWD: /usr/bin/systemctl start jenkins, /usr/bin/systemctl stop jenkins, /usr/bin/systemctl restart jenkins, /usr/bin/systemctl status jenkins, /usr/bin/systemctl status jenkins --no-pager, /usr/bin/systemctl enable jenkins, /usr/bin/systemctl disable jenkins, /usr/bin/systemctl is-enabled jenkins, /usr/bin/systemctl is-active jenkins
 #EOF
@@ -25,6 +23,7 @@ apt-get install -y jenkins
 #visudo -cf /tmp/jenkins-service
 #install -o root -g root -m 0440 /tmp/jenkins-service /etc/sudoers.d/jenkins-service
 #rm -f /tmp/jenkins-service
+systemctl daemon-reload
 /usr/bin/systemctl start jenkins
 /usr/bin/systemctl enable jenkins
 /usr/bin/systemctl status jenkins --no-pager
@@ -35,41 +34,57 @@ apt-get install -y jenkins
 
 Verify after jenkins installation
 =================================
-# echo "Java Version:"
+echo "========== OS VERSION =========="
+cat /etc/os-release
+
+echo "========== JAVA VERSION =========="
 java -version
 
-# echo "Jenkins Version:"
-jenkins --version
+echo "========== JENKINS PACKAGE VERSION =========="
+rpm -q jenkins
 
-# Check Jenkins process owner
+echo "========== JENKINS PROCESS =========="
 ps -eo user,pid,cmd | grep '[j]enkins'
 
-# Check Jenkins port 8080
+echo "========== JENKINS PORT 8080 =========="
 sudo ss -lntp | grep ':8080'
 
-# Validate sudoers configuration
-# sudo visudo -c
-
-# Check Jenkins service status
+echo "========== SERVICE STATUS =========="
 sudo systemctl status jenkins --no-pager
 
-# Check Jenkins startup status
+echo "========== ENABLED STATUS =========="
 sudo systemctl is-enabled jenkins
 
-# Check Jenkins active status
+echo "========== ACTIVE STATUS =========="
 sudo systemctl is-active jenkins
+
+echo "========== INITIAL ADMIN PASSWORD =========="
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+
 
 
 Run below when troubleshooting
 ==============================
-# Inspect service configuration
+# Inspect Jenkins service configuration
 sudo systemctl cat jenkins
 
-# Check recent logs:
-sudo journalctl -u jenkins -n 50
+# Display last 50 log entries
+sudo journalctl -u jenkins -n 50 --no-pager
 
-# Follow live logs:
+# Follow live Jenkins logs
 sudo journalctl -u jenkins -f
 
-# Check system services
+# List running services
 systemctl list-units --type=service --state=running
+
+# Check disk space
+df -h
+
+# Check memory
+free -h
+
+# Check listening ports
+sudo ss -lntp
+
+# Check Jenkins service status
+sudo systemctl status jenkins --no-pager
