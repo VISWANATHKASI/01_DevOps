@@ -46,7 +46,7 @@ jenkins --version
 ps -eo user,pid,cmd | grep '[j]enkins'
 
 # Check Jenkins port 8080
-sudo ss -lntp | grep 8080
+sudo ss -lntp | grep ':8080'
 
 # Validate sudoers configuration
 sudo visudo -c
