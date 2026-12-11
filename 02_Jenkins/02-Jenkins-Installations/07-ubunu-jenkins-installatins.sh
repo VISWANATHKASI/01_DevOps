@@ -49,7 +49,7 @@ ps -eo user,pid,cmd | grep '[j]enkins'
 sudo ss -lntp | grep ':8080'
 
 # Validate sudoers configuration
-sudo visudo -c
+# sudo visudo -c
 
 # Check Jenkins service status
 sudo systemctl status jenkins --no-pager
