@@ -1,0 +1,27 @@
+
+1. What is Jenkins, and what is its primary purpose?
+Ans: Jenkins is an open-source automation server that coordinates configured tasks such as builds, tests, and delivery workflows.
+
+2. What is the difference between a build and a deployment?
+Ans: A build creates or validates an application output; deployment moves an application or version into an environment where it can run.
+
+3. What problem does Continuous Integration try to reduce?
+Ans: It reduces the delay between integrating code and discovering integration or build problems.
+
+4. How are Continuous Delivery and Continuous Deployment different?
+Ans: Delivery keeps software ready for release, often with an approval step; deployment automatically releases changes that pass the required checks.
+
+5. What is a trigger?
+Ans: A trigger is an event or schedule that starts an automation run.
+
+6. What is an artifact?
+Ans: An artifact is a file produced by a process, such as a package, archive, or report.
+
+7. Does Jenkins itself guarantee application quality? Explain.
+Ans: No. Jenkins runs the checks and steps that people configure; quality depends on code, tests, review, and process design.
+
+8. Why should a team investigate a failed build quickly?
+Ans: Fast investigation helps identify the change that caused the problem and restores reliable feedback for the team.
+
+-----------------------------------------------------------------------------------------------------------------------------
+
