@@ -25,3 +25,35 @@ Ans: Fast investigation helps identify the change that caused the problem and re
 
 -----------------------------------------------------------------------------------------------------------------------------
 
+1. What is the role of the Jenkins controller?
+Ans: The controller hosts the UI and configuration, receives triggers, queues and schedules work, and records results.
+
+2. What is an agent?
+Ans: An agent is an execution environment that runs work assigned by the controller.
+
+3. What does an executor represent?
+Ans: An executor is a slot that can run one task at a time on a node.
+
+4. What is the difference between a node and a label?
+Ans: A node is an execution machine/environment; a label is a tag used to select suitable nodes.
+
+5. What is a Jenkins job?
+Ans: A job is a configured unit of automation.
+
+6. What is a build?
+Ans: A build is one run of a job or pipeline.
+
+7. What is a workspace?
+Ans: A workspace is the job's working directory on the node where its steps execute.
+
+8. What is the build queue?
+Ans: The queue holds work waiting for scheduling conditions and execution capacity.
+
+9. Why are plugins used, and what risks can they introduce?
+Ans: Plugins add capabilities, but can create maintenance, security, and compatibility risks.
+
+10. What is JENKINS_HOME used for?
+Ans: JENKINS_HOME stores important Jenkins state such as configuration, job data, build records, and plugin data.
+
+---------------------------------------------------------------------------------------------------------------------
+
