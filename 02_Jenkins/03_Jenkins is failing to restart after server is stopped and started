@@ -1,0 +1,4 @@
+
+sudo mount -o remount,rw /
+sudo systemctl daemon-reload
+sudo systemctl restart jenkins.service
