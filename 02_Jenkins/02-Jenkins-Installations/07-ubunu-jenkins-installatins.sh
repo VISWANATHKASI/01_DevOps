@@ -42,6 +42,8 @@ sudo journalctl -u jenkins -n 50
 # Follow live logs:
 sudo journalctl -u jenkins -f
 
+# Check system services
+systemctl list-units --type=service --state=running
 
 --------------------------------------------------------------------------------------------------
 
