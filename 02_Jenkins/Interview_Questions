@@ -57,3 +57,34 @@ Ans: JENKINS_HOME stores important Jenkins state such as configuration, job data
 
 ---------------------------------------------------------------------------------------------------------------------
 
+1. What is a Freestyle project?
+Ans: A job configured mainly through Jenkins UI settings, build steps, and post-build actions.
+
+2. What is a Pipeline?
+Ans: A defined sequence of automation steps organized into stages.
+
+3. What is a Jenkinsfile and where is it commonly stored?
+Ans: A text file containing a Pipeline definition, commonly stored with the project in source control.
+
+4. What is the difference between a stage and a step?
+Ans: A stage is a named phase; a step is an individual action within that phase.
+
+5. What does an agent declaration control?
+Ans: It specifies where the pipeline or stage should execute.
+
+6. Name four ways a job can be triggered.
+Ans: Manual start, schedule, source-change notification, and upstream/downstream trigger.
+
+7. What are parameters used for?
+Ans: They provide user-supplied inputs to a run.
+
+8. Where should you look first when a build fails?
+Ans: Inspect the Console Output and identify the first meaningful error and the stage/command involved.
+
+9. What is an archived artifact?
+Ans: A file intentionally retained by Jenkins as an output of a particular run.
+
+10. Why is Pipeline-as-code useful?
+Ans: It makes workflow changes reviewable, versioned, repeatable, and easier to share.
+
+--------------------------------------------------------------------------------------------------------------------
