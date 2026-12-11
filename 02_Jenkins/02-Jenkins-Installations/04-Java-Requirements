@@ -22,6 +22,36 @@ nproc
 # Check hostname:
 hostname
 
+# Check CPU information
+lscpu
+
+# Check disk partitions
+lsblk
+
+# Check mounted filesystems
+mount | column -t
+
+# Check uptime
+uptime
+
+# Check running processes
+ps -ef
+
+# Monitor processes
+top
+
+# Check kernel version
+uname -r
+
+# Check IP addresses
+ip addr
+
+# Check network listening ports
+sudo ss -tulnp
+
+# Check system services
+systemctl list-units --type=service --state=running
+
 
 
 Check whether Java is installed:
