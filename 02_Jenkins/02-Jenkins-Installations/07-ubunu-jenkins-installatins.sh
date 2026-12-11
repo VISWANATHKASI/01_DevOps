@@ -3,6 +3,12 @@
 set -euxo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
+# Verify root privileges
+if [ "$EUID" -ne 0 ]; then
+    echo "Please run this script as root"
+    exit 1
+fi
+
 apt update -y
 apt install wget git -y
 apt install fontconfig openjdk-21-jre -y
