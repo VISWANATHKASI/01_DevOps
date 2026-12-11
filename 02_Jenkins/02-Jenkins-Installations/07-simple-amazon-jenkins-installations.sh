@@ -24,6 +24,13 @@ dnf install -y jenkins
 #install -o root -g root -m 0440 /tmp/jenkins-service /etc/sudoers.d/jenkins-service
 #rm -f /tmp/jenkins-service
 systemctl daemon-reload
+sudo mkdir -p /var/tmp_disk
+sudo chmod 1777 /var/tmp_disk
+sudo mount --bind /var/tmp_disk /tmp
+grep -q "^/var/tmp_disk /tmp" /etc/fstab || \
+echo "/var/tmp_disk /tmp none bind 0 0" >> /etc/fstab
+sudo systemctl mask tmp.mount
+df -h /tmp
 /usr/bin/systemctl start jenkins
 /usr/bin/systemctl enable jenkins
 /usr/bin/systemctl status jenkins --no-pager
