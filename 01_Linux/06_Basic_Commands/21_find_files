@@ -7,10 +7,14 @@ find / -iname "myfile.txt"   -->  Find a file by name (case-insensitive)
 
 find . -type f -name "*.log"  --> Only find regular files (not directories)
 find /home -type f -empty     --> to find empty files
+find /home -type f \( -name "*.log" -o -name "*.txt" -o -name "*.sh" \)      --> Find files with multiple extensions
+find /home -type f ! \( -name "*.log" -o -name "*.txt" \)      --> Find regular files except .log and .txt files   
 
 
 find . -type d -name "*log"   --> to find directory, Finds directories whose names end with log (or match the *log pattern).
 find /home -type d -empty     --> to find empty directories
+find /home -type d \( -name "backup" -o -name "tmp" \) -prune -o -type f -print     --> -prune Skips directories named backup and tmp while searching for files.
+
 
 
 find . -type l -name "*log"   --> to find Symbolic/Soft link
@@ -19,6 +23,7 @@ find / -type l -exec readlink -f {} \; 2>/dev/null | sort | uniq -c | awk '$1 > 
                                                                                           readlink -f = resolve it to its final absolute path
 
 
+find . -type f -links +1     --> Finds files having more than one hard link
 find . -type f -links 2 -exec ls -li {} \; --> finding hard-linked regular files, not symbolic links.
 find / -xdev -inum 123456 -ls 2>/dev/null   --> it will provide in same file system, -xdev prevents find to cross the filesystem
 find / -inum 123456 -ls 2>/dev/null  --> Find all pathnames having inode number 123456, including matches from different filesystems.
@@ -28,6 +33,7 @@ find / -inum 123456 -ls 2>/dev/null  --> Find all pathnames having inode number 
 find . -user viswa 2>/dev/null   --> to search based on user
 find / -not -user viswa -type f 2>/dev/null
 find / -uid 1001 -type f 2>/dev/null      --> to serach using user id
+
 
 find /home -user viswa -type f -ls 2>/dev/null  --> to show details of files owned by viswa
 
@@ -41,6 +47,20 @@ find /home -group flm -type f -ls 2>/dev/null  --> to show details of files owne
 
 
 find . -perm 777    --> Finds files and directories with exactly 777 permissions
+find /home -type f -perm 644   --> Find files with exactly 644 permissions
+find /home -type f -perm -644    --> Find files that have at least all permission bits specified by 644
+find /home -type f -perm -u=x    --> Find files where the owner has execute permission.
+
+
+find /home -type f -newermt "2026-12-01" ! -newermt "2026-12-15"    --> Find files modified on or after December 1 and before December 15, 2026
+                                                                    --> This includes December 1 and excludes December 15
+find /home -type f -newer start.txt ! -newer end.txt     -->Find files newer than start.txt but not newer than end.txt
+
+
+find /home -type f -name "*.tmp" -ok rm {} \;        --> Asks for confirmation before deleting each matching file.
+
+
+find /home -type f -newer /home/reference.txt       --> Find files modified more recently than reference.txt.
 
 
 find / -type f -size +100M   --> Find files by size more than 100MiB (e.g., larger than 100 MiB)
