@@ -1,3 +1,8 @@
 
 cp -r folder1 folder2  --> to copy folder1 along with contents in folder2
                        --> folder2 will be created if it doesn't exist.
+
+
+cp -p  --> For copying individual files while preserving timestamps and permissions
+
+cp -a  --> For directory backups and archive-style copies
