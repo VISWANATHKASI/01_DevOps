@@ -19,7 +19,7 @@ find /home -type d \( -name "backup" -o -name "tmp" \) -prune -o -type f -print 
 
 find . -type l -name "*log"   --> to find Symbolic/Soft link
 readlink -f /var/lock            --> to know physical path of symbolic link
-find /home -xtype l           --> Finds symbolic links whose targets cannot be resolved
+find /home -xtype l           --> Finds symbolic links whose targets cannot be resolved, dangling links.
 find / -type l -exec readlink -f {} \; 2>/dev/null | sort | uniq -c | awk '$1 > 2'    --> to list files which has more than 2 symbolic/soft links, 
                                                                                           readlink -f = resolve it to its final absolute path
 
@@ -93,6 +93,7 @@ find /home -type f -amin -30   # Access time within last 30 minutes
 find /home -type f -amin +30   # Accessed at least 31 minutes ago
 
 
+Note: ctime is inode/status change time, not file creation time.
 find /home -type f -ctime 0     --> Finds files whose inode/status change time was less than 24 hours ago
 For example, changing: permissions , ownership, link count, file contents can update ctime.
 find /home -type f -ctime -7    --> within 7 days
@@ -149,7 +150,7 @@ find /home/ec2-user -type d -name ".*" -prune -o -type f ! -name ".*" -print   -
 
 
 # to find all files & directories which have acl
-find / -exec getfacl -s {} + 2>/dev/null | grep '^# file:'     -->  -s — skips files that have only the base ACL entries (no extended ACL entries).
+find / -exec getfacl -s {} + 2>/dev/null | grep '^# file:'     -->  -s suppresses entries that have only the base ACL permissions.
 
 
 
