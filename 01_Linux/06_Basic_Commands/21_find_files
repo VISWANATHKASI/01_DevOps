@@ -144,7 +144,7 @@ find . -maxdepth 1 -type f -delete                      --> to delete all regula
 
 
 find . -type f -not -path '*/.*'                        -->  -not -path  -> Excludes matching hidden paths from the output
-find /home/ec2-user -type d -name ".*" -prune -o -type f ! -name ".*" -print   --> -prune --> Skip those directories with .* (hidden folders)
+find /home/ec2-user -type d -name ".*" -prune -o -type f ! -name ".*" -print   --> -prune --> Skip those directories with .* (hidden folders), ! excludes hidden filenames
 
 
 
