@@ -88,7 +88,8 @@ find /home -type f -atime -7   # Accessed less than 7 days ago
 find /home -type f -atime +7   # Accessed at least 8 days ago
 
 
-find /home -type f -amin 30    # Access time rounded down to 30 minutes
+find /home -type f -amin 30    # Access time rounded down between 30 minutes and 31 minutes
+find /home -type f -amin -30   # Access time within last 30 minutes
 find /home -type f -amin +30   # Accessed at least 31 minutes ago
 
 
