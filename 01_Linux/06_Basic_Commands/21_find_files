@@ -56,12 +56,10 @@ find /home -type f -perm -u=x    --> Find files where the owner has execute perm
 find /home -type f -newermt "2026-12-01" ! -newermt "2026-12-15"    --> Find files modified on or after December 1 and before December 15, 2026
                                                                     --> This includes December 1 and excludes December 15
 find /home -type f -newer start.txt ! -newer end.txt     -->Find files newer than start.txt but not newer than end.txt
+find /home -type f -newer /home/reference.txt       --> Find files modified more recently than reference.txt.
 
 
 find /home -type f -name "*.tmp" -ok rm {} \;        --> Asks for confirmation before deleting each matching file.
-
-
-find /home -type f -newer /home/reference.txt       --> Find files modified more recently than reference.txt.
 
 
 find / -type f -size +100M   --> Find files by size more than 100MiB (e.g., larger than 100 MiB)
