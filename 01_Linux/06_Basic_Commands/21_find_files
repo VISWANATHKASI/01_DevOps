@@ -60,6 +60,7 @@ find /home -type f -newer /home/reference.txt       --> Find files modified more
 
 
 find /home -type f -name "*.tmp" -ok rm {} \;        --> Asks for confirmation before deleting each matching file.
+                                                     --> don't use -exec 
 
 
 find / -type f -size +100M   --> Find files by size more than 100MiB (e.g., larger than 100 MiB)
