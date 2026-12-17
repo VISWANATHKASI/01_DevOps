@@ -31,12 +31,6 @@ sed -n '3p' file           --> Print line 3
 sed -n '2,5p' file         --> Print lines 2–5
 
 
-sed -n '=' file            -->  Print line numbers only
-
-
-sed -n -e '=' -e 'p' file      --> Print line numbers along with content
-
-
 sed -n '/ERROR/p' file           --> Print matching lines
 
 
