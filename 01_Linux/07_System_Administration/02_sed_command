@@ -7,6 +7,13 @@ sed stands for Stream Editor. It is a Linux command used to search, replace, del
 4. to remove first or nth line
 5. to replace tabs with spaces
 
+s – Substitute
+d – Delete
+p – Print
+i, a, c – Text editing
+-i – In-place editing
+
+
 
 sed -n 'p' file            --> print content of file
 
@@ -21,6 +28,12 @@ sed -n '3p' file           --> Print line 3
 
 
 sed -n '2,5p' file         --> Print lines 2–5
+
+
+sed -n '=' file            -->  Print line numbers only
+
+
+sed -n -e '=' -e 'p' file      --> Print line numbers along with content
 
 
 sed -n '/ERROR/p' file           --> Print matching lines
@@ -57,6 +70,9 @@ sed -E 's/[0-9]+/NUMBER/g' file       --> Replace one or more consecutive digits
 
 
 sed '3s/old/new/' file     --> Replace line 3
+
+
+sed '1d' file              -->  Delete first line
 
 
 sed '3d' file              --> Delete line 3
