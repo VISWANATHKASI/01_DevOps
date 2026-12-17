@@ -75,7 +75,7 @@ grep '^$' file.txt                  --> to find Empty lines
 grep -v '^$' file.txt               --> to find non-empty lines
 
 
-grep -E '^[[:space:]]*$' file.txt    --> to find Lines containing only whitespace
+grep -E '^[[:space:]]*$' file.txt    --> to find Lines containing only whitespace , * --> zero or more occurences
 
 
 grep "D.tabase" filename            -->  . matches any single character other than a newline.
