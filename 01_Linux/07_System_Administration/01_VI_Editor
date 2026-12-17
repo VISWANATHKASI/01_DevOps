@@ -1,0 +1,83 @@
+
+command mode: (default mode) -->enter esc to enter into command mode
+============
+it is used to copy, paste, move to a specific line, replace words, search, delete.
+
+yy --> to copy one line
+
+
+p  --> to print 
+
+
+5p --> to print 5 times
+
+
+3yy --> to copy 3 line
+
+
+7dd --> to delete 7 lines
+
+
+G  --> to go to last line
+
+
+gg --> to go to first line
+
+
+M --> to go to middle line
+
+
+:set number --> to set numbers for each line
+
+
+:set nonumber   --> to unset number
+
+
+6gg (or) :6 --> to go to 6th line
+
+
+u --> to undo
+
+
+ctrl r  --> to redo
+
+
+/word or ?word   --> to find word,  n -->next occurance,  N --> previous occurance
+
+
+:%s/linux/windows/   --> first occurance in a every line
+:%s/linux/windows/g  --> all occurance in a every line
+:%s/linux/windows/gc --> to ask for permissions, y->yes, n->no, a-->all, q->quit
+
+
+A  --> to go end of the line
+
+
+I  --> to go starting of the line
+
+
+
+Insert mode:( enter i to enter into insert mode)
+===========
+
+i --> to enter into insert mode
+
+
+esc --> to enter into command mode
+
+
+
+Save & Quit mode:
+================
+w --> save
+q --> quit
+! --> forcefully
+
+
+wq -->save & quit
+
+
+q! --> quit forcefully (without saving)
+
+
+wq! --> save & quit forcefully
