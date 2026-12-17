@@ -43,7 +43,7 @@ sort -V versions.txt   --> Version sorting
 ===========================================================
 
 
-Note: sorr is mandatory for uniq
+Note: sort is mandatory for uniq
 
 
 sort filename | uniq     --> remove duplicates
