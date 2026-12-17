@@ -61,7 +61,7 @@ sed 's|/home/user|/data/user|g' file     --> Replace using a different delimiter
 sed -e 's/Linux/Unix/g' -e 's/Docker/Podman/g' file    --> Execute multiple commands.
 
 
-sed -E 's/[0-9]+/NUMBER/g' file       --> Replace one or more consecutive digits.
+sed -E 's/[0-9]+/NUMBER/g' file       --> Replace one or more consecutive digits.  + --> one or more occurrences
 
 
 sed '3s/old/new/' file     --> Replace line 3
