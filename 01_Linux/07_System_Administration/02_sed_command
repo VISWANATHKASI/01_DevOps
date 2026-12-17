@@ -43,7 +43,7 @@ sed 's/old/new/g' file     --> Replace all occurrences
 sed 's/old/new/2' file     --> Replace only the second occurrence in each line
 
 
-sed 's/old/new/2g' file    --> Replace from the second occurrence onwards
+sed 's/old/new/2g' file    --> Replace from the second occurrence onwards in each line
 
 
 sed '2,5s/old/new/g' file    --> Replace text in a range of lines
