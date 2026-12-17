@@ -12,7 +12,7 @@ s – Substitute
 d – Delete
 p – Print
 i, a, c – Text editing
--i – In-place editing, it will only modify the original file.
+-i – In-place editing, if you use -i, then only it will modify the original file.
 
 
 
