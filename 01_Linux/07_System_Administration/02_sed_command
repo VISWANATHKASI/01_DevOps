@@ -1,0 +1,115 @@
+
+sed stands for Stream Editor. It is a Linux command used to search, replace, delete, insert, append, and modify text in files.
+
+1. to replace string with new string in a file
+2. find and delete a line
+3. to remove empty lines
+4. to remove first or nth line
+5. to replace tabs with spaces
+
+
+sed -n 'p' file            --> print content of file
+
+
+sed -n '1p' file         --> Print first line
+
+
+sed -n '$p' file         --> Print last line
+
+
+sed -n '3p' file           --> Print line 3
+
+
+sed -n '2,5p' file         --> Print lines 2–5
+
+
+sed -n '/ERROR/p' file           --> Print matching lines
+
+
+sed 's/old/new/' file      --> Replace first occurrence
+
+
+sed 's/old/new/g' file     --> Replace all occurrences
+
+
+sed 's/old/new/2' file     --> Replace only the second occurrence in each line
+
+
+sed 's/old/new/2g' file    --> Replace from the second occurrence onwards
+
+
+sed '2,5s/old/new/g' file    --> Replace text in a range of lines
+
+
+sed '$s/old/new/' file       --> Replace text only on the last line
+
+
+sed 's/old/new/Ig' file    --> Case-insensitive replace all occurrences
+
+
+sed 's|/home/user|/data/user|g' file     --> Replace using a different delimiter, Useful when replacing Linux directory paths.
+
+
+sed -e 's/Linux/Unix/g' -e 's/Docker/Podman/g' file    --> Execute multiple commands.
+
+
+sed -E 's/[0-9]+/NUMBER/g' file       --> Replace one or more consecutive digits.
+
+
+sed '3s/old/new/' file     --> Replace line 3
+
+
+sed '3d' file              --> Delete line 3
+
+
+sed '2,5d' file            --> Delete lines 2–5
+
+
+sed '$d' file              --> Delete last line
+
+
+sed '/^$/d' file           --> Delete blank lines
+
+
+sed '/^#/d' file           --> Delete comment lines
+
+
+sed '/ERROR/d' file              --> Delete matching lines
+
+
+sed '/ERROR/!d' file      --> Delete lines NOT containing ERROR
+
+
+sed -E '/ERROR|WARNING/d' file     --> Delete lines containing ERROR or WARNING
+
+
+sed '/^Linux/d' file        --> Delete lines starting with Linux
+
+
+sed '/Linux$/d' file       --> Delete lines ending with Linux
+
+
+sed '2i\text' file         --> Insert before line 2
+
+
+sed '2a\text' file         --> Append after line 2
+
+
+sed '2c\text' file         --> Replace entire line 2
+
+
+sed -i 's/old/new/g' file   --> Modify original file
+
+
+sed -i.bak 's/old/new/g' file   --> Create backup before modifying original file
+
+
+sed 's/^[[:space:]]*//' file    --> Remove leading spaces
+
+
+sed 's/[[:space:]]*$//' file     --> Remove trailing spaces
+
+
+sed -f commands.sed file         --> Execute commands from a script file.
+
+
