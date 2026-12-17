@@ -115,10 +115,10 @@ sed -i 's/old/new/g' file   --> Modify original file
 sed -i.bak 's/old/new/g' file   --> Create backup before modifying original file
 
 
-sed 's/^[[:space:]]*//' file    --> Remove leading spaces
+sed 's/^[[:space:]]*//' file    --> Remove leading spaces, * --> zero or more occurences
 
 
-sed 's/[[:space:]]*$//' file     --> Remove trailing spaces
+sed 's/[[:space:]]*$//' file     --> Remove trailing spaces , * --> zero or more occurences
 
 
 sed -f commands.sed file         --> Execute commands from a script file.
