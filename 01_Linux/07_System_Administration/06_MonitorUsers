@@ -1,0 +1,27 @@
+
+who    --> how may users are logged in, their userids, terminal ids, logged in time
+
+
+last    --> every logged in user details who logged in since day 1
+last -n 10       # Last 10 login records
+last viswa       # Login history for viswa
+last reboot      # System reboot history
+last -F          # Full login/logout timestamps
+
+
+w       --> same as who but provides more information
+
+
+# yum install finger/pinky -y
+finger                 --> Displays a brief user information report.
+finger viswa
+finger -l viswa        --> Displays detailed information about a particular user.
+
+pinky                   --> Displays a brief user information report.
+pinky viswa
+pinky -l viswa          --> Displays detailed information about a particular user.
+
+
+
+id     --> provides your own details
+id viswa --> provides user viswa details
