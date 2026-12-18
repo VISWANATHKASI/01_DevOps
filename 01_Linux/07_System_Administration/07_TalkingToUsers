@@ -1,0 +1,19 @@
+
+users     --> we will know who logged in
+
+
+wall       -->  wall stands for Write All., to prompt a message to all users
+
+Please logoff. This system is coming down for maintenance   
+
+ctrl+D   
+
+
+
+write  spiderman [terminal]    --> to write to specific user, specify terminal when they have multiple login sessions.
+
+
+
+mesg    --> check message permissions
+mesg y  --> Allow messages from other users
+mesg n  --> Prevent messages from other users
