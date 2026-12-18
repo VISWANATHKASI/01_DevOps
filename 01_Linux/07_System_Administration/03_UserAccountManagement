@@ -1,0 +1,43 @@
+
+whoami    --> to know which user
+
+
+pwd      --> to know present working directory
+
+
+useradd spiderman      --> to create user spiderman
+
+
+id spiderman    --> to know userid for spiderman
+ls /home/
+cat /etc/passwd     --> to verify user in /etc/passwd
+
+
+userdel spiderman        --> to delete user
+userdel -r spiderman    --> to delete user along with home directory
+
+
+groupadd superheros     --> to create group superheros
+
+
+cat /etc/group     --> to verify group in /etc/groups
+
+
+groupdel superheros     --> to delete group
+
+
+usermod -aG superheros spiderman    --> to add spiderman to superheros group
+                                    -->  -a   --> it will keep old groups, if you don't use -a, command will remove old groups and keep superheros alone
+
+
+gpasswd -d spiderman superheros     --> it will remove spiderman from superheros group
+
+
+useradd -g superheros -s /bin/bash -c "Description" -m -d /home/spiderman spiderman   --> to create user with all details
+                                                                                      --> -g superheros  --> to add group while creating user
+                                                                                      --> -s /bin/bash   --> to mention which shell
+                                                                                      --> -c "Description"   --> to provide some description about user
+                                                                                      --> -m -d /home/spideman   --> to create home directory
+
+
+passwd spiderman    --> to create password for user
