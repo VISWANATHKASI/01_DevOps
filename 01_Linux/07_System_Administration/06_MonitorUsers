@@ -1,6 +1,11 @@
 
 who    --> how may users are logged in, their userids, terminal ids, logged in time
 
+loginctl list-sessions     --> to know logged in users sessions
+# systemctl terminate-user john   --> to terminate all john terminals
+systemctl terminate-session 13  --> to terminate specific session
+
+
 
 last    --> every logged in user details who logged in since day 1
 last -n 10       # Last 10 login records
