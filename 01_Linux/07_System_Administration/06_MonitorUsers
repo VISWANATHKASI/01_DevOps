@@ -14,7 +14,9 @@ last reboot      # System reboot history
 last -F          # Full login/logout timestamps
 
 
+
 w       --> same as who but provides more information
+
 
 
 # yum install finger/pinky -y
@@ -25,6 +27,7 @@ finger -l viswa        --> Displays detailed information about a particular user
 pinky                   --> Displays a brief user information report.
 pinky viswa
 pinky -l viswa          --> Displays detailed information about a particular user.
+
 
 
 
