@@ -3,7 +3,7 @@ who    --> how may users are logged in, their userids, terminal ids, logged in t
 
 loginctl list-sessions     --> to know logged in users sessions
 # systemctl terminate-user john   --> to terminate all john terminals
-systemctl terminate-session 13  --> to terminate specific session
+loginctl terminate-session 13  --> to terminate specific session
 
 
 
