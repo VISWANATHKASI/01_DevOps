@@ -1,0 +1,101 @@
+
+
+
+s occupies the execute (x) position in the permission string. It replaces x when the special permission is enabled.
+
+
+s = Special permission + execute permission (SUID/SGID)
+S = Special permission without execute permission (SUID/SGID)
+
+- SUID → User execute (x)
+- SGID → Group execute (x)
+
+
+
+SUID:
+====
+SUID allows a user to execute a file with the permissions of the file owner instead of their own permissions.
+
+For example: Suppose:
+- File owner: root
+- File: /usr/bin/passwd
+- User: viswa
+
+When viswa executes the passwd command, it needs to update password information in protected system files. Normally, a regular user cannot modify /etc/shadow.
+However, the passwd command has SUID permission, allowing it to execute with the file owner's privileges (root).
+
+
+chmod u+s filename      --> to add suid
+
+ls -l /usr/bin/passwd
+# expected output: -rwsr-xr-x 1 root root ...     --> s in user section represents suid
+
+chmod u-s filename      --> to remove suid
+
+
+
+find / -perm /6000 -type f 2>/dev/null   --> to find all files with suid & guid
+                                         --> /6000 → At least one of the specified special permission bits must be set.
+                                         --> -6000 → Both SUID and SGID bits must be set.
+                                         --> -4000  --> SUID
+                                         --> -2000  --> SGID
+                                         
+
+
+===============================================================================
+
+SGID:
+====
+When SGID is applied to an executable file, the process runs with the permissions of the file's group rather than the user's primary group.
+
+Example: Suppose:
+- File owner: root
+- File group: developers
+- User: viswa
+
+If the file has SGID permission, executing it uses the file's group identity.
+
+
+chmod g+s file/dir       --> to add gid
+
+ls -ld /project
+# expected output: drwxrwsr-x 2 root developers ...    --> s in group section represents guid
+
+chmod g-s file/dir       --> to remove gid
+
+
+find / -perm /6000 -type d 2>/dev/null   --> to find all directories with suid & guid
+                                         --> /6000 → At least one of the specified special permission bits must be set.
+                                         --> -6000 → Both SUID and SGID bits must be set.
+                                         --> -4000  --> SUID
+                                         --> -2000  --> SGID
+
+
+==============================================================================================
+
+
+The Sticky Bit is a special permission in Linux, mainly used on directories to control who can delete or rename files inside a shared directory.
+
+Note: The directory owner and root can still delete or rename files.
+
+- Sticky Bit → Others execute (x)
+
+
+chmod +t /shared   --> to add sticky bit, 1->sticky bit
+
+ls -ld /shared
+#expected : drwxrwxrwt  root root  /shared  --> t represents stickybit
+
+drwxrwxrwt   # Sticky Bit + others execute
+drwxrwxrwT   # Sticky Bit + others execute disabled
+
+
+find / -type d -perm -1000 2>/dev/null    --> Find directories with Sticky Bit
+
+
+
+
+
+
+
+
