@@ -1,0 +1,32 @@
+
+systemctl start|stop|status servicename.service         --> to stop or start or check status of any service
+
+
+systemctl enable servicename.service                    --> to enable service, so service may start automatically when system reboot
+systemctl enable --now servicename.service              --> to enable and restart serice now itself
+
+
+systemctl disable servicename.service                   --> to disable service, so service won't start automatically when system reboot
+systemctl disable --now servicename.service             --> to disable and stop serice now itself
+
+
+systemctl restart|reload servicename.service            --> when any config is changed, either restart or reload the service
+
+
+systemctl list-units                                    --> to list all services which are active
+systemctl list-units --type=service --state=active
+systemctl list-units --type=service --state=inactive
+
+systemctl list-units --all                              --> to list all services including inactive
+systemctl list-units --type=service --all
+
+
+systemctl list-unit-files --type=service                --> Shows installed service unit files and their enablement states
+systemctl list-unit-files --type=service --state=enabled       --> to list all services which are enabled
+systemctl list-unit-files --type=service --state=disabled      --> to list all services which are disabled
+
+
+systemctl is-enabled servicename.service                --> Check whether it is enabled
+
+
+systemctl is-active servicename.service                 --> Check whether it is running             
