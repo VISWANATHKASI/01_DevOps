@@ -1,0 +1,91 @@
+
+Application
+===========
+An application is a software program that performs a particular task. When an application runs, it may create one or more processes.
+
+Examples:
+- NTP – Network Time Protocol service.
+- NFS – Network File System.
+- Apache – Web server.
+- MySQL – Database server.
+- SSH – Remote login service.
+
+
+
+script:
+======
+A script is a file containing a sequence of commands or instructions that execute automatically.
+
+Example:
+#!/bin/bash
+echo "Welcome to Linux"
+pwd
+date
+hostname
+
+
+process:
+=======
+A process is a running instance of a program.
+
+Whenever you execute a command or start an application, Linux may create a process.
+
+Examples:
+- Process 1 – Apache
+- Process 2 – SSH
+- Process 3 – MySQL
+- Process 4 – NTP
+Every process has a unique PID (Process ID).
+
+
+You can see process IDs using
+ps
+ps -ef
+
+
+
+daemon:
+======
+A daemon is a background process that provides services without requiring continuous user interaction.
+
+Daemon processes commonly start during system boot and continue running in the background until stopped or terminated.
+
+Examples:
+Daemon	    Purpose
+------      -------
+sshd	      SSH remote access
+crond	      Scheduled tasks
+httpd	      Apache web server
+chronyd	    Time synchronization
+rsyslogd	  System logging
+
+
+
+Threads:
+=======
+A thread is the smallest execution unit within a process.
+
+A single process can contain multiple threads that share resources such as memory.
+
+Multiple threads can execute within one process.
+Example:
+- Process: Apache
+- Thread 1: Handles one request.
+- Thread 2: Handles another request.
+- Thread 3: Handles another request.
+
+
+Job:
+====
+A job is a task or command that is executed by the operating system or shell.
+
+Jobs can be:
+- Run manually.
+- Run in the background.
+- Scheduled for a particular time.
+- Repeated at regular intervals.
+Examples:
+- Backup every day at 1 AM.
+- Delete temporary files every Sunday.
+- Generate reports every month.
+Linux provides cron and at for scheduling tasks.
