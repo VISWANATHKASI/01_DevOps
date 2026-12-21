@@ -1,0 +1,40 @@
+
+date          --> to know date
+date +%Y
+date +%m
+date +%d
+date "+%d-%m-%Y"
+date "+%H:%M:%S"
+
+
+
+
+uptime        --> it will give how log has server been up, how many users, load average
+
+
+
+hostname      --> hostname of the machine
+hostnamectl   –-> Displays hostname and system information.
+
+
+
+
+uname         --> to know environment
+uname -r      --> it will provide kernal information
+uname -a      --> it provide all details
+uname -m      --> Displays machine hardware architecture. ex: x86_64
+
+
+
+which pwd     --> path of pwd
+
+
+
+cal             --> it will give current month calender
+cal jan 2027    --> to know specific month
+cal 2027        --> displays entire month
+cal -3          --> displays previous month, this month, next month
+
+
+
+bc       --> binary calulator
