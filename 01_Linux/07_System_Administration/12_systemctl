@@ -35,6 +35,18 @@ systemctl is-active servicename.service                 --> Check whether it is 
 systemctl poweroff
 systemctl reboot
 
+
+
+systemd-analyze verify /etc/systemd/system/myapp.service          --> Checks your service file for configuration errors and warnings
+
+systemctl daemon-reload     --> Tells systemd to reload unit files and rebuild its dependency information.
+
+systemctl list-dependencies myapp.service   --> Displays the dependency tree of your service.
+
+systemctl list-dependencies --reverse myapp.service   --> Show reverse dependencies (units that depend on myapp)
+
+systemctl list-dependencies --all myapp.service    --> Displays the complete dependency tree of myapp.service, including dependencies of its dependencies, recursively.
+
 =====================================================================
 
 To add service under systemctl management
@@ -49,7 +61,8 @@ Remember these three sections:
 [Unit]
 Description=My Custom Application Service
 Documentation=https://example.com
-After=network.target
+After=network.target database.service
+Requires=database.service
 
 StartLimitIntervalSec=60
 StartLimitBurst=3
@@ -83,6 +96,10 @@ TimeoutStopSec=30
 
 [Install]
 WantedBy=multi-user.target
+
+
+
+
 
 
    
