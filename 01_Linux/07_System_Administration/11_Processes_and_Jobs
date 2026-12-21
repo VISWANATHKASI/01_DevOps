@@ -86,6 +86,7 @@ Jobs can be:
 - Run in the background.
 - Scheduled for a particular time.
 - Repeated at regular intervals.
+
 Examples:
 - Backup every day at 1 AM.
 - Delete temporary files every Sunday.
