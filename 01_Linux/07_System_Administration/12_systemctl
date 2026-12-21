@@ -29,4 +29,60 @@ systemctl list-unit-files --type=service --state=disabled      --> to list all s
 systemctl is-enabled servicename.service                --> Check whether it is enabled
 
 
-systemctl is-active servicename.service                 --> Check whether it is running             
+systemctl is-active servicename.service                 --> Check whether it is running          
+
+
+systemctl poweroff
+systemctl reboot
+
+=====================================================================
+
+To add service under systemctl management
+   create a unit file in /etc/systemd/system/servicename.service
+Remember these three sections:
+- [Unit] – What is this service?
+- [Service] – How should this application run?
+- [Install] – How should this service start during boot?
+
+
+
+[Unit]
+Description=My Custom Application Service
+Documentation=https://example.com
+After=network.target
+
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+
+User=root
+Group=root
+
+WorkingDirectory=/opt/myapp
+
+ExecStartPre=/usr/bin/mkdir -p /var/log/myapp
+ExecStart=/opt/myapp/start.sh
+
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStop=/bin/kill -TERM $MAINPID
+
+Restart=on-failure
+RestartSec=5
+
+
+StandardOutput=append:/var/log/myapp/output.log
+StandardError=append:/var/log/myapp/error.log
+
+Environment="APP_ENV=production"
+Environment="APP_PORT=8080"
+
+TimeoutStartSec=30
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
+
+
+   
