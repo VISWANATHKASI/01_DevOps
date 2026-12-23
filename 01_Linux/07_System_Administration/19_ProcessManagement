@@ -1,0 +1,19 @@
+
+sleep 200
+sleep 200 &   --> & --> background
+
+
+Background = ctrl z, jobs and bg%3
+Foreground = fg %6
+Run process even after exit = nohup process &
+   or = nohup process > /dev/null 2>&1 &
+
+kill a process by name = pkill
+
+Process priority = nice  (e.g. nice -n 5 process)   
+   The niceness scale goes from -20 to 19. The lower the number more priority that task gets
+
+list process = ps
+
+
+
