@@ -1,0 +1,21 @@
+
+Crontab (Cron Table) is a Linux utility used to schedule commands and scripts to run automatically at specific times or intervals.
+
+yum install -y cronie
+
+
+
+crontab -e    --> edit the crontab
+
+crontab -l    --> list crontab entries
+
+crontab -r    --> remove crontab
+
+crond         --> crontab daemon/service that manages scheduling
+
+systemctl status crond
+
+
+minutes[0-59]   hours[0-23]    day_of_the_month[1-31]    month[1-12]     day_of_the_week[0-6]   < command to execute >
+
+
