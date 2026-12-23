@@ -1,0 +1,25 @@
+
+at command is used to schedule a command or task to execute automatically at a specific time in the future.
+Unlike cron, which is used for recurring tasks, at is generally used for one-time scheduled tasks.
+
+Syntax : at TIME
+
+
+at 10:30 AM
+at now + 5 minutes
+at now + 2 hours
+at tomorrow
+at 10:00 AM 24 December 2026
+
+
+at -l   --> to list the entries
+
+atrm Job_ID   --> to remove the entry
+
+at -c Job_ID  --> Display scheduled job commands
+
+atd    --> at daemon/service that mananges scheduling
+
+systemctl status atd   
+
+
