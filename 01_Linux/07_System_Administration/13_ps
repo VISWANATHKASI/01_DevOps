@@ -1,0 +1,38 @@
+
+The ps command in Linux stands for Process Status. It displays information about currently running processes.
+
+
+ps	     -->  Displays processes running in the current terminal
+
+
+ps -f	   -->  Displays processes in full-format listing
+
+
+ps -l	   -->  Displays processes in long format
+
+
+ps -e	   -->  Displays all running processes
+
+
+ps -A	   -->  Displays all processes
+
+
+ps -a	   -->  Displays processes associated with terminals, excluding session leaders
+
+
+ps -x	   -->  Displays processes without a controlling terminal
+
+
+ps -u	   -->  Displays processes by effective user
+
+
+ps -U	   -->  Displays processes by real user
+
+
+ps -C sshd	 -->  Displays processes by command name
+
+
+ps -p 1234	 -->  Displays a specific PID
+
+
+ps --forest	 -->  Displays process hierarchy
