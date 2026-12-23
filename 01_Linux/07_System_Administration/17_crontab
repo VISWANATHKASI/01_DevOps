@@ -30,4 +30,18 @@ Symbol	Meaning	         Example
  /	    Step/interval	   */5 * * * *
 
 
- 
+
+Special predefined cron schedules:
+-----------------------------------
+Instead of writing five fields, you can use predefined schedules.
+
+@reboot	   --> Run at system startup
+@yearly	   --> Once a year
+@annually	 --> Once a year
+@monthly	  --> Once a month
+@weekly	   --> Once a week
+@daily	    --> Once a day
+@hourly	   --> Once an hour
+
+
+
