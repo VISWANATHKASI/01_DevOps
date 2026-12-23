@@ -1,0 +1,20 @@
+ProcessSignal:
+   sending signals to running process to control behaviour
+
+types:
+1. Standard signals
+   SIGINT
+   SIGTERM
+   SIGKILL
+   SIGSTOP
+   SIGCONT
+   SIGSEGV (Signals Segmentation Fault)  --> to access invalid memory location
+2. runtime signals
+   SIGRTMIN                 --> signals start from this point
+   SIGRTMAX                 --> signals end at this point
+   Intermediate Signals     --> used for custion processes
+
+   
+
+
+
