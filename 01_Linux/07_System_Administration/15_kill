@@ -1,0 +1,22 @@
+
+
+
+Signal	Number	Description
+SIGHUP	 1	    Hang up / reload configuration (application-dependent)
+SIGINT	 2	    Interrupt process (similar to Ctrl+C)
+SIGQUIT	 3	    Quit and generate core dump (if enabled)
+SIGKILL	 9	    Forcefully terminate process
+SIGTERM	 15	    Gracefully terminate process
+SIGSTOP	 19	    Pause process
+SIGCONT	 18	    Resume stopped process
+
+
+Note: SIGTERM (15) is the default signal. Always try it before using SIGKILL (9).
+
+
+kill [options] PID
+
+
+kill -9 750   -> Forcefully terminate process
+
+
