@@ -1,0 +1,32 @@
+
+The top command in Linux is used to monitor system performance and running processes in real time.
+
+Note: top command refreshes the terminal every 3 secs
+
+
+top
+
+PID      --> Process ID
+USER     --> Process owner
+PR       --> Process priority
+NI	     --> Nice value
+VIRT	   --> Virtual memory
+RES	     --> Physical RAM used
+SHR	     --> Shared memory
+S	       --> Process state
+%CPU	   --> CPU usage percentage
+%MEM	   --> Memory usage percentage
+TIME+	   --> Total CPU time
+COMMAND	 --> Process name or command
+
+
+top -u viswa   --> to find processes running by user viswa
+
+
+top then press c   --> to know command absolute path
+
+
+top then press k   --> to kill within top session
+
+
+top then M and P   --> to sort all running process by memory usage
