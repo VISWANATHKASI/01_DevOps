@@ -5,11 +5,15 @@ yum install -y cronie
 
 
 
-crontab -e    --> edit the crontab
+crontab -e    --> Edit current user's cron jobs
 
-crontab -l    --> list crontab entries
+crontab -l    --> List current user's cron jobs
 
-crontab -r    --> remove crontab
+crontab -r    --> Remove all current user's cron jobs
+
+crontab -u username -l	List another user's cron jobs (root required)
+crontab -u username -e	Edit another user's cron jobs (root required)
+crontab -u username -r	Remove another user's cron jobs (root required)
 
 crond         --> crontab daemon/service that manages scheduling
 
