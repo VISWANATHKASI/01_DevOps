@@ -23,3 +23,11 @@ systemctl status crond
 minutes[0-59]   hours[0-23]    day_of_the_month[1-31]    month[1-12]     day_of_the_week[0-6]   < command to execute >
 
 
+Symbol	Meaning	         Example
+ *	    Every value	     * * * * *
+ ,	    Multiple values	 0 9,18 * * *
+ -	    Range	           0 9-17 * * *
+ /	    Step/interval	   */5 * * * *
+
+
+ 
