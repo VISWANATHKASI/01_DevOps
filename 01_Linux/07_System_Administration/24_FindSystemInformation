@@ -4,3 +4,6 @@ cat /etc/os-release          --> to know os information
 
 
 uname -a                    --> to know kernal information
+
+
+arch                        --> to know architecture
