@@ -9,12 +9,16 @@ journalctl	       --> Display available system logs.
 
 
 journalctl -u sshd   --> Monitoring specific service logs
+journalctl /usr/bin/sshd
 
 
 journalctl -n 50	 --> Display the latest 50 log entries.
 
 
 journalctl -f	     --> Continuously monitor new logs.
+
+
+journalctl _UID=1000    --> to know user log entries
 
 
 journalctl -r	     --> Display logs in reverse chronological order.
