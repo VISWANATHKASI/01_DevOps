@@ -8,7 +8,7 @@ It is especially useful when working with AWS EC2 Linux servers, running long-ru
 
 screen -S mysession     --> create a session
 
-Ctrl + A  then D   --> Detach from the session
+Ctrl + A  then d   --> Detach from the session
 
 
 screen -ls    --> List screen sessions
@@ -18,3 +18,16 @@ screen -r mysession    --> Reattach to the session
 
 
 exit   --> to end and exit from screen
+
+
+
+Split Screen: these work inside screen only
+============
+Split horizontally	 --> Ctrl+a, S	
+
+Split vertically	   --> Ctrl+a, |	
+
+switch regions       --> Ctrl + a, Tab
+
+Remove current region   --> Ctrl + a, X
+
