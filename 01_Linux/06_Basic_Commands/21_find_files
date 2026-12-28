@@ -14,7 +14,7 @@ find /home -type f ! \( -name "*.log" -o -name "*.txt" \)      --> Find regular 
 find . -type d -name "*log"   --> to find directory, Finds directories whose names end with log (or match the *log pattern).
 find /home -type d -empty     --> to find empty directories
 find /home -type d \( -name "backup" -o -name "tmp" \) -prune -o -type f -print     --> -prune Skips directories named backup and tmp while searching for files.
-
+                                                                                    --> -prune → Prevents find from entering a directory.
 
 
 find . -type l -name "*log"   --> to find Symbolic/Soft link
