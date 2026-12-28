@@ -1,0 +1,35 @@
+
+shutdown
+========
+shutdown	       --> Shuts down the system after the default delay (usually 1 minute).
+shutdown now	   --> Shuts down immediately.
+shutdown +5	     --> Shuts down after 5 minutes.
+shutdown 22:00	 --> Shuts down at 10 PM.
+shutdown -h now	 --> Immediately shuts down and powers off.
+shutdown -r now	 --> Immediately restarts the system.
+shutdown -c	     --> Cancels a scheduled shutdown.
+
+
+
+init 0-6
+========
+init 0	  --> Halt	Shuts down the system.
+init 1	  --> Single-user mode	Maintenance mode with minimal services.
+init 2	  --> Multi-user mode	Traditional multi-user mode; exact meaning varies by distribution.
+init 3	  --> Multi-user mode	Multi-user mode with networking, usually without GUI.
+init 4	  --> Undefined/custom	Reserved for custom configuration.
+init 5	  --> Graphical mode	Multi-user mode with GUI.
+init 6	  --> Reboot	Restarts the system.
+
+
+
+reboot
+reboot -f    --> force reboot
+
+
+
+halt
+
+
+
+
