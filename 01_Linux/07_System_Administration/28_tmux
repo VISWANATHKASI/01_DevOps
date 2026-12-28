@@ -2,3 +2,45 @@
 tmux (Terminal Multiplexer) is a Linux command-line tool that allows you to run multiple terminal sessions inside a single SSH connection.
 It is especially useful when working with AWS EC2 Linux servers, DevOps, Jenkins, and long-running processes.
 
+
+tmux new -s jenkins     --> create a session
+
+
+Ctrl + b  then d   --> Detach from the session
+
+
+tmux ls    --> List screen sessions
+
+
+tmux attach -t jenkins    --> Reattach to the session
+
+
+tmux kill-session -t jenkins	 --> Terminate the jenkins session
+
+
+tmux kill-server	           --> Terminate all tmux sessions
+
+
+exit	                 --> Exit the current shell
+
+
+
+Split Screen: these shortcuts work inside tmux only
+============
+Split horizontally	 --> Ctrl+b, "	
+
+Split vertically	   --> Ctrl+b, %	
+
+switch regions       --> Ctrl+b, o
+
+Create new window for shell    --> Ctrl+b, c
+
+List windows     -->  Ctrl+b, w
+
+Close window     --> Ctrl+b, & 
+
+Remove current pane   --> Ctrl + b, x
+
+Detach Screen    --> Ctrl+b, d
+
+Zoom current pane   --> Ctrl+b, z
