@@ -1,0 +1,45 @@
+
+df = Filesystem disk space
+du = Directory and file disk usage
+
+
+df	     --> Displays disk space usage of mounted filesystems.
+df -h	   --> Displays disk space in human-readable format (KB, MB, GB).
+df -hT	 --> Displays disk space in human-readable format along with filesystem type.
+
+
+du	     --> Displays disk usage of directories and their contents in the current location.
+du -s    --> directory	Displays the total disk usage of a specific directory.
+du -sh   --> directory	Displays the total disk usage in human-readable format.
+
+
+free -h  --> free command is used to display information about RAM (Random Access Memory) and Swap memory utilization in a Linux system.
+            free helps us check how much memory is being used and how much memory is available on a Linux server.
+
+            
+dmesg   --> dmesg stands for Display Message. These messages provide information about hardware, drivers, memory, disks, USB devices, network interfaces, and system boot processes.
+            dmesg helps Linux administrators check kernel-level messages and troubleshoot hardware or system-related issues.
+
+
+cat /proc/cpuinfo   --> to know cpu information
+
+cat /proc/meminfo   --> to know memory information
+
+
+iostat   --> iostat stands for Input/Output Statistics. iostat helps Linux administrators identify whether a server is experiencing disk I/O performance issues.
+iostat 1  --> refresh
+
+
+ip route                --> to find routing information
+ip route | column -t    --> human reable format
+
+
+ss | more  --> to view detailed information about active socket connection
+
+
+
+
+
+
+
+
