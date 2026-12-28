@@ -23,3 +23,10 @@ vi ~/.bashrc
 export JAVA_HOME="/usr/lib/jvm/java-17-temurin-jdk"
 export PATH=$JAVA_HOME/bin:$PATH
 source ~/.bashrc
+
+
+Globally:
+vi /etc/profile    or   /etc/bashrc
+export JAVA_HOME="/usr/lib/jvm/java-17-temurin-jdk"
+export PATH=$JAVA_HOME/bin:$PATH
+source ~/.bashrc
