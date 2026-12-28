@@ -29,5 +29,13 @@ Split vertically	   --> Ctrl+a, |
 
 switch regions       --> Ctrl + a, Tab
 
+Create new window for shell    --> Ctrl+a, c
+
+List windows     -->  Ctrl+a, "
+
+Close window     --> Ctrl+a, k
+
 Remove current region   --> Ctrl + a, X
+
+Detach Screen    --> Ctrl+a, d
 
