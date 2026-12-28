@@ -1,0 +1,52 @@
+
+journalctl is a Linux command used to view and analyze system logs collected by systemd-journald.
+
+
+journalctl   --> read log messages
+
+
+journalctl	       --> Display available system logs.
+
+
+journalctl -u sshd   --> Monitoring specific service logs
+
+
+journalctl -n 50	 --> Display the latest 50 log entries.
+
+
+journalctl -f	     --> Continuously monitor new logs.
+
+
+journalctl -r	     --> Display logs in reverse chronological order.
+
+
+journalctl -e	     --> Jump to the end of the logs.
+
+
+journalctl -b      --> Display logs from the current boot.
+
+
+journalctl -k	     --> Display kernel messages.
+
+
+journalctl -p err	 --> Display error-level and more severe messages.
+journalctl -p warning
+journalctl -p crit
+
+
+journalctl --since today	 --> Display logs from today.
+journalctl --since "1 hour ago"
+journalctl --since "30 minutes ago"
+
+
+journalctl --since yesterday	--> Display logs since yesterday.
+
+
+journalctl --since "2026-12-28 10:00:00"   -> display logs from specific time
+journalctl --since "2026-12-28 10:00:00" --until "2026-12-28 11:00:00"
+
+
+journalctl --disk-usage	      --> Display disk space used by journal files.
+
+
+journalctl --list-boots       --> List available boot sessions.
