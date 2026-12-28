@@ -31,7 +31,7 @@ Split horizontally	 --> Ctrl+b, "
 
 Split vertically	   --> Ctrl+b, %	
 
-switch pane       --> Ctrl+b, o
+switch pane       --> Ctrl+b, o       or   ctrl+b Arrows(up,down,side)
 
 Remove current pane   --> Ctrl + b, x   or    exit
 
