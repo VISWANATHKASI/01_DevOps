@@ -1,0 +1,8 @@
+
+
+hostname   --> to know current system hostname, cat /etc/hostname
+
+
+hostnamectl set-hostname dev     --> to change hostname to dev
+
+
