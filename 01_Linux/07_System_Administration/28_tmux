@@ -12,6 +12,9 @@ Ctrl + b  then d   --> Detach from the session
 tmux ls    --> List screen sessions
 
 
+tmux a     --> it will resume where we left off
+
+
 tmux attach -t jenkins    --> Reattach to the session
 
 
