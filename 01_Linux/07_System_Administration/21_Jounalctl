@@ -21,6 +21,11 @@ journalctl -r	     --> Display logs in reverse chronological order.
 
 
 journalctl -e	     --> Jump to the end of the logs.
+journalctl -xe     --> -x  --> extra explanation
+
+
+journalctl --no-pager    --> to display log output directly in the terminal without opening a pager such as less
+                         --> to save in any file
 
 
 journalctl -b      --> Display logs from the current boot.
