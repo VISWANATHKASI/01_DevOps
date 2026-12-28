@@ -33,7 +33,7 @@ Create new window for shell    --> Ctrl+a, c
 
 List windows     -->  Ctrl+a, "
 
-Close window     --> Ctrl+a, k
+Close window     --> Ctrl+a, k    or    exit
 
 Remove current region   --> Ctrl + a, X
 
