@@ -1,5 +1,6 @@
 
-cp file1.txt file2.txt  --> it will create file2.txt with content of file1.txt
+cp file1.txt file2.txt  --> if file2.txt is not exists, it will create file2.txt with content of file1.txt
+                        --> if file2.txt is already exists, it will override file2.txt with content of file1.txt
 
 
 cat > file.txt   or    cat >> file.txt              -->   > --> override,  >> --> append/concat
