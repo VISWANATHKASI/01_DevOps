@@ -1,0 +1,4 @@
+
+tmux (Terminal Multiplexer) is a Linux command-line tool that allows you to run multiple terminal sessions inside a single SSH connection.
+It is especially useful when working with AWS EC2 Linux servers, DevOps, Jenkins, and long-running processes.
+
