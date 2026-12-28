@@ -29,4 +29,27 @@ Globally:
 vi /etc/profile    or   /etc/bashrc
 export JAVA_HOME="/usr/lib/jvm/java-17-temurin-jdk"
 export PATH=$JAVA_HOME/bin:$PATH
-source ~/.bashrc
+source /etc/profile   or   /etc/bashrc
+
+
+
+Best method: use /etc/profile.d/java.sh for a clean system-wide Java environment configuration.
+============
+sudo vi /etc/profile.d/java.sh
+
+export JAVA_HOME="/usr/lib/jvm/java-17-temurin-jdk"
+export PATH="$JAVA_HOME/bin:$PATH"
+
+
+sudo chmod 644 /etc/profile.d/java.sh
+source /etc/profile.d/java.sh
+
+
+
+
+
+Another professional approach: alternatives
+===========================================
+sudo alternatives --config java
+
+
