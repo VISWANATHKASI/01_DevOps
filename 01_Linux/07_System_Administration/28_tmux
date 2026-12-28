@@ -31,7 +31,16 @@ Split horizontally	 --> Ctrl+b, "
 
 Split vertically	   --> Ctrl+b, %	
 
-switch regions       --> Ctrl+b, o
+switch pane       --> Ctrl+b, o
+
+Remove current pane   --> Ctrl + b, x
+
+Detach Screen    --> Ctrl+b, d
+
+Zoom current pane   --> Ctrl+b, z
+
+
+
 
 Create new window for shell    --> Ctrl+b, c
 
@@ -39,8 +48,3 @@ List windows     -->  Ctrl+b, w
 
 Close window     --> Ctrl+b, & 
 
-Remove current pane   --> Ctrl + b, x
-
-Detach Screen    --> Ctrl+b, d
-
-Zoom current pane   --> Ctrl+b, z
