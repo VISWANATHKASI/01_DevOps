@@ -2,13 +2,10 @@
 journalctl is a Linux command used to view and analyze system logs collected by systemd-journald.
 
 
-journalctl   --> read log messages
+journalctl	       --> Displays journal logs, usually through a pager.
 
 
-journalctl	       --> Display available system logs.
-
-
-journalctl -u sshd   --> Monitoring specific service logs
+journalctl -u sshd        --> Displays logs for the sshd systemd unit.
 journalctl /usr/bin/sshd
 
 
@@ -18,14 +15,14 @@ journalctl -n 50	 --> Display the latest 50 log entries.
 journalctl -f	     --> Continuously monitor new logs.
 
 
-journalctl _UID=1000    --> to know user log entries
+journalctl _UID=1000    --> Filters entries whose trusted journal metadata identifies UID 1000.
 
 
 journalctl -r	     --> Display logs in reverse chronological order.
 
 
 journalctl -e	     --> Jump to the end of the logs.
-journalctl -xe     --> -x  --> extra explanation
+journalctl -xe     --> -x adds explanatory catalog messages when available; -e jumps to the end.
 
 
 journalctl --no-pager    --> to display log output directly in the terminal without opening a pager such as less
@@ -33,14 +30,16 @@ journalctl --no-pager    --> to display log output directly in the terminal with
 
 
 journalctl -b      --> Display logs from the current boot.
+journalctl --list-boots       --> List available boot sessions.
+journalctl -b -1              --> to display boot logs before current boot logs
 
 
 journalctl -k	     --> Display kernel messages.
 
 
-journalctl -p err	 --> Display error-level and more severe messages.
-journalctl -p warning
-journalctl -p crit
+journalctl -p err	 --> Display error-level and more severe messages. -p err = error, critical, alert and emergency.
+journalctl -p warning  --> Displays warning-level and more severe messages. -p warning = warning and all more severe levels.
+journalctl -p crit    --> -p crit = critical, alert and emergency.
 
 
 journalctl --since today	 --> Display logs from today.
@@ -55,7 +54,32 @@ journalctl --since "2026-12-28 10:00:00"   -> display logs from specific time
 journalctl --since "2026-12-28 10:00:00" --until "2026-12-28 11:00:00"
 
 
+
 journalctl --disk-usage	      --> Display disk space used by journal files.
+sudo journalctl --rotate      --> --rotate closes the current active journal files and starts new ones.
+sudo journalctl --vacuum-time=7d   --> This removes archived journal files older than seven days.
+sudo journalctl --vacuum-size=500M   --> This removes archived journal files until the archived journal storage is within the specified size, as far as possible.
+sudo journalctl --vacuum-files=10   --> This limits the number of archived journal files. Active journal files are not removed by this command.
 
 
-journalctl --list-boots       --> List available boot sessions.
+Permanently control journal log storage
+---------------------------------------
+sudo vi /etc/systemd/journald.conf
+
+[Journal]
+SystemMaxUse=500M
+SystemKeepFree=1G
+MaxRetentionSec=7day
+
+
+
+SystemMaxUse=500M	    --> Limits persistent journal storage to approximately 500 MB
+SystemKeepFree=1G	    --> Tries to leave 1 GB free on the filesystem
+MaxRetentionSec=7day	--> Sets a maximum retention period of seven days
+
+
+sudo systemctl restart systemd-journald
+sudo systemctl status systemd-journald
+journalctl --disk-usage
+
+
