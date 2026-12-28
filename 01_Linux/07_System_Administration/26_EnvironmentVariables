@@ -1,0 +1,25 @@
+
+printenv          --> to print all environment variables
+
+
+export course=devops    -->creating environment varible
+echo $course
+unset course    --> removing environment variable
+
+
+
+cd /usr/lib/jvm        --> path where java will exists
+export JAVA_HOME="/usr/lib/jvm/java-17-temurin-jdk"
+printenv | grep -i JAVA_HOME
+java --version
+export PATH=$JAVA_HOME/bin:$PATH
+java --version
+
+
+
+Note: export is temporary. varibles will be deleted once server is restarted. to make it permanent , we need to enter export in .bashrc
+
+vi ~/.bashrc
+export JAVA_HOME="/usr/lib/jvm/java-17-temurin-jdk"
+export PATH=$JAVA_HOME/bin:$PATH
+source ~/.bashrc
