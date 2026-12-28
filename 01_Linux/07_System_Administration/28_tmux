@@ -33,7 +33,7 @@ Split vertically	   --> Ctrl+b, %
 
 switch pane       --> Ctrl+b, o
 
-Remove current pane   --> Ctrl + b, x
+Remove current pane   --> Ctrl + b, x   or    exit
 
 Detach Screen    --> Ctrl+b, d
 
