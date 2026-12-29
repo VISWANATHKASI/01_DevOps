@@ -136,6 +136,18 @@ printf	  --> Prints formatted output
 %d	        --> Integer
 \n	        --> Moves to the next line
 
+%s    --> String
+%d	   --> Integer
+%f	   --> Floating-point number
+%.2f	--> Float with 2 decimal places
+%10s	--> Right-aligned string
+%-10s	--> Left-aligned string
+%10d	--> Right-aligned integer
+%-10d	--> Left-aligned integer
+
+
+
+
 
 ps -ef | awk '{print $1, $2, $8}'    --> This extracts: USER PID COMMAND
 
