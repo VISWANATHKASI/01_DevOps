@@ -80,6 +80,9 @@ awk 'NR == 5 {print}' awk_test.txt          --> Print only line 5
 awk 'NR >= 3 && NR <= 6 {print}' awk_test.txt    --> Print lines 3 to 6
 
 
+awk 'END {print}' awk_test.txt    --> to print last record
+
+
 awk '{print FNR, $0}' file     --> FNR is the record number within the current file.
 
 
