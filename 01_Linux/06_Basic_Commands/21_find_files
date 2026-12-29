@@ -160,7 +160,7 @@ xargs ls -l  --> effectively builds something like: ls -l /home/viswa/a.txt /hom
 
 
 find . -type f -exec grep -l "search_string" {} \;   --> Combine find with grep to search file contents , -l -> Only print the filename, not the matching line.
-                          -Hn                   +    --> -H    → print filename , -n    → print line number
+                          -Hn                   +    --> -H    → print filename & matching line, -n    → print line number
                                                      --> {} represents each file found by find
                                                      --> \; Marks the end of the -exec command , \; → Runs the command separately for each file.
                                                      --> + → Passes multiple filenames to each command invocation, reducing executions.
