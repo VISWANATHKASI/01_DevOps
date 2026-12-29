@@ -10,6 +10,10 @@ S = Special permission without execute permission (SUID/SGID)
 - SUID → User execute (x)
 - SGID → Group execute (x)
 
+4  --> suid
+2  --> guid
+1  --> sticky bit
+
 
 
 SUID:
