@@ -94,6 +94,10 @@ drwxrwxrwt   # Sticky Bit + others execute
 drwxrwxrwT   # Sticky Bit + others execute disabled
 
 
+chmod -t /shared   --> to remove sticky bit
+
+
+
 find / -type d -perm -1000 2>/dev/null    --> Find directories with Sticky Bit
 
 
