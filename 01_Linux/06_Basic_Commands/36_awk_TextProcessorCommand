@@ -130,6 +130,11 @@ awk '{print "Employee:", $2, "Skill:", $3}' awk_test.txt    --> Add text to outp
 
 
 awk '{printf "%-10s %-10s %d\n", $2, $3, $4}'  awk_test.txt   --> printf gives you more control over formatting.
+printf	  --> Prints formatted output
+%-10s	     --> String, left-aligned, width 10
+%-10s	     --> Another string, left-aligned, width 10
+%d	        --> Integer
+\n	        --> Moves to the next line
 
 
 ps -ef | awk '{print $1, $2, $8}'    --> This extracts: USER PID COMMAND
