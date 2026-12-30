@@ -1,0 +1,23 @@
+
+Introduction to Git:
+-------------------
+- Git is a free, open-source distributed version control system used to track changes in files.
+
+
+Important Git features
+----------------------
+1. Tracks changes.
+2. Maintains project history.
+3. Supports branches.
+4. Supports merging.
+5. Supports offline work.
+6. Supports collaboration.
+7. Allows recovery of previous versions.
+
+
+
+What is a Git repository?
+------------------------
+A repository, commonly called a repo, is a location where Git tracks and stores your project's version history.
+
+
