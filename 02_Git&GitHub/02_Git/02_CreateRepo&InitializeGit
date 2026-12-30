@@ -1,0 +1,46 @@
+
+# Create a directory
+mkdir git-learning
+
+
+# Enter the directory
+cd git-learning
+
+
+# Check the current location
+pwd
+
+
+# Initialize Git
+git init
+# Expected output: Initialized empty Git repository in .../git-learning/.git/
+
+
+# Check the directory contents
+ls -la
+# You should see: .git  --> The .git directory is created automatically.
+
+
+# Create a project file
+echo "Welcome to Git Learning" > README.md
+
+
+# Check the file
+cat README.md
+
+
+# Now list the files:
+ls -la
+
+
+# Check repository status
+git status
+# you should see like: Untracked files: README.md
+
+
+What does untracked mean?
+------------------------
+Git knows that the file exists inside the repository directory, but Git is not tracking its changes yet.
+
+
+
