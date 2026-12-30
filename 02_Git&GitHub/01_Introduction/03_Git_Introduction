@@ -21,3 +21,8 @@ What is a Git repository?
 A repository, commonly called a repo, is a location where Git tracks and stores your project's version history.
 
 
+Download Git:
+------------
+https://git-scm.com/install/windows
+
+git --version
