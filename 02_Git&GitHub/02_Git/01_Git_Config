@@ -67,7 +67,7 @@ git config --system --unset user.email
 
 Additional useful configuration:
 -------------------------------
-git config --global init.defaultBranch main     --> Configure the default initial branch
+git config --global init.defaultBranch main     --> If you want every newly created repository to start with main
 
 git config --global init.defaultBranch      --> Check the configured default branch
 
