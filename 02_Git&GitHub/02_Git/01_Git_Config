@@ -80,3 +80,5 @@ git config --global credential.helper cache    --> tells Git to temporarily reme
 git config --global credential.helper 'cache --timeout=3600'       --> store credentials for 1 hour
 
 git config --global credential.helper    --> Check the configured helper
+
+git config --global --unset credential.helper   --> to remove the configured helper configuration
