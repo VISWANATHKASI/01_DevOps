@@ -78,3 +78,5 @@ git config --global color.ui auto         --> Enable colored Git output
 git config --global credential.helper cache    --> tells Git to temporarily remember your Git authentication credentials in memory, 
                                                    so you don't need to enter your username and password/token every time you interact with a remote repository.
 git config --global credential.helper 'cache --timeout=3600'       --> store credentials for 1 hour
+
+git config --global credential.helper    --> Check the configured helper
