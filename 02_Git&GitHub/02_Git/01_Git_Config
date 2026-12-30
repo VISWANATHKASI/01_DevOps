@@ -43,8 +43,8 @@ You can also check individual settings:
 git config user.name
 git config user.email
 
-git config --global --list
 git config --local --list
+git config --global --list
 git config --system --list
 
 
