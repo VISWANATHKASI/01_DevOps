@@ -1,0 +1,42 @@
+
+What is Version Control?
+------------------------
+- Version Control is a system that tracks changes made to files over time and allows us to view, compare, and restore previous versions.
+- It helps us maintain the history of our project.
+
+
+What can Version Control do?
+----------------------------
+- Track file changes.
+- Maintain previous versions.
+- Identify who made a change.
+- Identify when a change was made.
+- Compare two versions.
+- Restore previous versions.
+- Support multiple developers working together.
+
+
+Why do we need Version Control?
+-------------------------------
+There are three developers:
+- Developer A – Working on Login functionality.
+- Developer B – Working on Registration functionality.
+- Developer C – Working on Payment functionality.
+All three developers are working on the same project.
+
+Without Version Control:
+- Developers may overwrite each other's files.
+- Tracking changes becomes difficult.
+- Recovering deleted code becomes difficult.
+- Combining everyone's work becomes complicated.
+
+With Version Control:
+- Each developer can maintain their changes.
+- Changes can be tracked.
+- Developers can combine their work.
+- Previous versions can be recovered.
+
+
+
+
+
