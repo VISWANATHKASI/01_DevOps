@@ -62,3 +62,16 @@ git config --global --unset user.email
 
 git config --system --unset user.name
 git config --system --unset user.email
+
+
+
+Additional useful configuration:
+-------------------------------
+git config --global init.defaultBranch main     --> Configure the default initial branch
+
+git config --global init.defaultBranch      --> Check the configured default branch
+
+git config --global color.ui auto         --> Enable colored Git output
+
+
+
