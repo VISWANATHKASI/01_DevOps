@@ -1,0 +1,64 @@
+
+
+git --version   --> to know installed git version
+
+
+Why do we need Git configuration?
+---------------------------------
+ Whenever you create a Git commit, Git records information about the person who created it.
+
+
+Configure Git username & email
+------------------------------
+1. Locally configuration: with/without --local
+git config --local user.name "Viswa"
+git config --local user.email "your-email@example.com"
+
+Stored in: .git/config    --> Only applies to the current repository.
+
+
+
+2. Globally configuration: --global
+git config --global user.name "Viswa"
+git config --global user.email "your-email@example.com"
+
+Stored in: ~/.gitconfig   --> Applies to all repositories belonging to your user account, unless overridden locally.
+
+
+
+3.System configuration:
+sudo git config --system user.name "viswanath"
+sudo git config --system user.email "viswanath@gmail.com"
+
+Stored in: /etc/gitconfig   --> Applies system-wide.
+
+
+Prirority: Local - global - system
+
+
+
+Verify Git configuration
+------------------------
+You can also check individual settings:
+git config user.name
+git config user.email
+
+git config --global --list
+git config --local --list
+git config --system --list
+
+
+git config --list --show-origin    --> Find the location of Git configuration files
+
+
+
+Remove Git Configuration:
+------------------------
+git config --local --unset user.name
+git config --local --unset user.email
+
+git config --global --unset user.name
+git config --global --unset user.email
+
+git config --system --unset user.name
+git config --system --unset user.email
