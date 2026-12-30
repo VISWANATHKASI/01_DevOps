@@ -1,0 +1,12 @@
+
+1. Centralized Version Control System (CVCS)
+--------------------------------------------
+In a centralized system, there is one central server that stores the version history.
+Developers connect to that server to access and update the project.
+
+
+2. Distributed Version Control System (DVCS)
+--------------------------------------------
+In a distributed system, every developer can have a complete copy of the repository, including its version history.
+
+
