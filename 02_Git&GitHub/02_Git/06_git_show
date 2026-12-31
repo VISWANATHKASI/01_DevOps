@@ -1,0 +1,12 @@
+
+git show commit_id    --> to know what chages made for specific commit (it will show data also)
+
+
+git show commit_id --stat   --> it won't show data
+
+
+git show commit_id --name-only   -->to know commit file names only for specific commit id
+
+
+git show HEAD:employee.txt     --> to know what changes made for specific file in latest command
+git show commit_id:employee.txt
