@@ -1,0 +1,14 @@
+
+git log -p -2   --> to see last 2 commits diff
+
+
+git diff commit-id1..commit-d2     --> to see diff between 2 commits
+
+
+git diff    --> it will give diff between working tree and staging area
+
+
+git diff --staged    --> to see diff between stage to local repo
+
+
+git diff HEAD    --> to see diff between working tree to local repo
