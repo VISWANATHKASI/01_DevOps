@@ -1,0 +1,8 @@
+
+
+git mv oldname newname    --> git mv is used to rename or move files within a Git repository.
+
+
+git mv employee.txt backup/    --> Move a file into a directory
+
+
