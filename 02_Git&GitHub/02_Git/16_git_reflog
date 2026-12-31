@@ -1,0 +1,17 @@
+
+Git reflog records movements of HEAD and other local references.
+
+Imagine this situation: You accidentally executed: git reset --hard HEAD~2
+
+You lost the latest two commits from your current branch history. How can you find the previous commit position? This is where git reflog helps.
+
+git reflog
+
+#expected output:
+a1b2c3d HEAD@{0}: reset: moving to HEAD~2
+e4f5g6h HEAD@{1}: commit: Added monitoring
+i7j8k9l HEAD@{2}: commit: Added configuration
+m1n2o3p HEAD@{3}: commit: Initial setup
+
+
+git reset --hard e4f5g6h    --> You can use the previous commit ID to recover the branch position
