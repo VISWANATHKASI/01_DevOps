@@ -15,3 +15,5 @@ m1n2o3p HEAD@{3}: commit: Initial setup
 
 
 git reset --hard e4f5g6h    --> You can use the previous commit ID to recover the branch position
+       or
+git checkout -b branch_name commit_id    --> create new branch
