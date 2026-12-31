@@ -1,0 +1,19 @@
+
+git restore employee.txt     --> Git restores the working directory version from the index (staging area).
+                                 If there are no staged changes, it is restored to the latest committed version.
+
+
+git restore .       --> This restores unstaged changes in the current directory and its subdirectories.
+
+
+git restore --source=HEAD~1 employee.txt    --> Restore a file from a particular commit
+
+
+git restore --staged employee.txt     --> The changes are removed from the staging area.
+                                          The file remains modified in the working directory.
+                                          Your actual file content is not deleted or reverted.
+
+
+git restore --source=HEAD --staged --worktree employee.txt       --> Both staged and unstaged changes will be discarded.
+
+
