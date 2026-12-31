@@ -1,0 +1,36 @@
+
+git log   --> to know commit history
+
+
+git log -2    --> to get last two commits only
+
+
+git log --oneline    -->short commit id and commit message
+
+
+git log --oneline -2   --> last 2 commit id (short) and commit messag
+
+
+git log --oneline --graph    --> Show commit history graphically
+
+
+git log --format="%h %an %ae %s"    --> Show author information
+                                        %h = Short commit hash, %H = full commit hash
+                                        %an = Author name.
+                                        %ae = Author email.
+                                        %s = Commit subject.
+
+
+git log --pretty=oneline   -->full commit id and commit message
+
+
+git log --pretty=oneline  -2  -->full commit id and commit message of last 2 commits
+
+
+git log --follow --all filename     --> to know no of commits for specific file
+
+
+git log --stat    --> to see logs statistics
+
+
+git shortlog     --> to see commit messages only
