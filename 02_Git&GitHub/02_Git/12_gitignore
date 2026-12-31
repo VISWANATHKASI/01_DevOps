@@ -1,0 +1,8 @@
+if we want to ignore files, we will mention those files in .ignore file
+
+create .gitignore file
+mention files list in .gitignore file 
+
+
+
+Note: .gitignore does not affect already tracked files
