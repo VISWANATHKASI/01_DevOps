@@ -1,1 +1,21 @@
 
+scope of reset: --> working directory, staging area and local repo commit history
+==============
+
+git reset is used to move the current branch backward to a specified commit.
+
+
+git reset --soft HEAD~1      --> Removes the latest commit from the current branch history.
+                             --> Keeps the changes from that commit in the staging area.
+                             --> Does not remove the changes from your working directory.
+
+
+git reset --mixed HEAD~1   (or) git reset HEAD~1       --> Removes the latest commit from the current branch history.
+                                                       --> Removes the changes from the staging area.
+                                                       --> Keeps the changes in your working directory.
+
+
+git reset --hard HEAD~1        --> Moves the current branch to the specified earlier commit.
+                               --> Resets the staging area.
+                               --> Resets tracked files in the working directory to match that commit.
+                               --> Discards tracked staged and unstaged changes that are not present in the target commit.
