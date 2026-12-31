@@ -1,0 +1,28 @@
+
+
+Working Directory --------------------> Staging Area --------------------> Local Repository  --------------------> Remote Reposity (GitHub)
+                      git add                              git commit                             git push
+
+
+
+git status     --> git status displays the current state of your Git working tree and staging area
+
+It helps you understand:
+- Which files are untracked.
+- Which files are modified.
+- Which files are staged.
+- Which changes are ready to commit.
+- Whether your working tree is clean.
+
+
+
+git add filename                                 --> git add is used to stage new files or changes to tracked files.
+git add employee.txt login.py README.md          --> Add multiple files
+git add .                                        --> Add all changes in the current directory
+git add -A                                       --> Add all changes in the repository
+git add -u                                       --> Add all tracked file modifications and deletions, no new files
+
+
+
+git commit -m "Add employee details"             --> A commit is a recorded snapshot of your project at a particular point in time.
+
