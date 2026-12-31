@@ -19,3 +19,5 @@ git reset --hard HEAD~1        --> Moves the current branch to the specified ear
                                --> Resets the staging area.
                                --> Resets tracked files in the working directory to match that commit.
                                --> Discards tracked staged and unstaged changes that are not present in the target commit.
+                               
+Note: git reset --hard doesn't remove untracked files
