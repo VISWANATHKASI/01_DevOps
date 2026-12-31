@@ -1,6 +1,11 @@
 
+scope of restore --> working directory, staging area
+=================
+
 git restore employee.txt     --> Git restores the working directory version from the index (staging area).
-                                 If there are no staged changes, it is restored to the latest committed version.
+                             --> If there are no staged changes, it is restored to the latest committed version.
+                             --> to restore deleted file which are being tracked by git
+
 
 
 git restore .       --> This restores unstaged changes in the current directory and its subdirectories.
