@@ -1,0 +1,9 @@
+
+HEAD is a reference that tells Git where you are currently working in the commit history.
+In a normal Git workflow, HEAD points to your current branch, and that branch points to the latest commit.
+
+
+HEAD – current commit.
+HEAD~1 – one commit before HEAD.
+HEAD~2 – two commits before HEAD.
+HEAD~3 – three commits before HEAD.
