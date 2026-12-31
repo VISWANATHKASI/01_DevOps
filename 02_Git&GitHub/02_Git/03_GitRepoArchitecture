@@ -1,7 +1,7 @@
 
 
 Working Directory --------------------> Staging Area (Index) --------------------> Local Repository  --------------------> Remote Reposity (GitHub)
-                      git add                              git commit                             git push
+                      git add                                     git commit                             git push
 
 
 
