@@ -1,0 +1,7 @@
+
+git revert is used to reverse the changes introduced by an earlier commit.
+Unlike git reset, it does not move your branch backward or remove the existing commit from history.
+Instead, it creates a new commit that reverses the changes.
+
+
+git revert HEAD   
