@@ -1,0 +1,16 @@
+
+git rm --cached employee.txt    --> Remove a file from Git tracking but keep it locally
+
+
+git rm filename   --> git rm is used to remove files from Git's tracking and stage the deletion for the next commit.
+Note: no need to execute git add because git rm already staged the changes
+
+
+git rm employee.txt login.py      --> Remove multiple files
+
+
+git rm -r foldername    --> Remove a directory
+
+
+
+
