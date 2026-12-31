@@ -1,0 +1,3 @@
+
+git clean -f filename   -->to delete untracked file
+git clean -f *
