@@ -1,0 +1,40 @@
+
+
+git branch     --> to know current branches
+
+
+git branch -r    --> List only remote-tracking branches
+
+
+git branch -a    --> List all local and remote-tracking branches
+
+
+git branch flm   --> to create branch
+
+
+git branch -m old-name new-name    --> to rename branch
+
+
+git checkout flm   --> to switch to branch
+
+
+git checkout -b flm   --> to create and switch to branch
+
+
+git merge flm      --> to merge changes from flm, we need to execute it in master branch to merge in master branch
+
+
+git branch -d flm   --> to delete branch after merging changes to other branch
+
+
+git branch -D flm   --> to delete branch without merging changes to other branch (forcefully)
+
+
+git branch -m flm frontlinesmedia    --> to rename the branch name
+
+
+
+To restore the deleted branch:
+=============================
+git reflog
+git checkout -b branch_name commit_id
