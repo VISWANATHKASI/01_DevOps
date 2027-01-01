@@ -4,7 +4,7 @@ Unlike git reset, it does not move your branch backward or remove the existing c
 Instead, it creates a new commit that reverses the changes.
 
 
-git revert commit_id   -->to revert specific commit, it will another another commit like reverted
+git revert commit_id   -->to revert specific commit, it will add another commit like reverted
 
 
 git revert HEAD
