@@ -1,0 +1,41 @@
+
+
+Git stores remote configuration in : .git/config
+==================================
+
+
+git remote     --> Displays the names of configured remote repositories.
+
+
+git remote -v    --> Displays remote names and their URLs.
+
+
+git remote add origin https://github.com/USERNAME/employee-app.git      --> You can add a remote.
+
+
+git remote remove origin    --> to remove remote named origin
+
+
+git remote rename origin company    --> rename remote name
+
+
+git remote set-url origin https://github.com/NEW_USERNAME/employee-app.git    --> to update the URL without removing and adding the remote again.
+
+
+git remote get-url origin    --> Displays the URL associated with the specified remote
+
+
+git remote show origin   --> Displays detailed information about a remote.
+
+
+git remote set-url --push origin https://github.com/USERNAME/backup.git    ---> Git can use one URL for fetching and a different URL for pushing
+                                                                                This changes the push URL for origin while keeping its fetch URL unchanged.
+
+
+git remote prune origin     --> Suppose a remote branch was deleted from GitHub, but your local repository still has a remote-tracking reference for it.
+                                You can clean up stale remote-tracking references
+git remote prune origin --dry-run   --> You can preview what would be removed
+
+
+
+
