@@ -1,17 +1,29 @@
 
+2 types of merges:
+==================
+1. fast forward merge   --> no merge commit will be created
+                        --> Git simply moves the current branch pointer forward.
+                        
+2. three way merge      --> A new merge commit is created if the merge succeeds.
+                        --> Git uses the common ancestor and the latest commits from both branches.
+                        
+
 
 git merge flm      --> to merge changes from flm, we need to execute it in master branch to merge in master branch
 
 
 
 git merge --no-ff feature-login      --> Prevent fast-forward merge
+                                     --> Even if fast-forward is possible, Git creates a separate merge commit.
 
 
 
 git merge --ff-only feature-login    --> Allow only fast-forward merge
+                                     --> If fast-forward is not possible, Git rejects the merge.
 
 
 
-git merge --abort    --> to cancel a merge
+git merge --abort    --> Attempts to cancel an ongoing merge.
+                     --> Mainly useful when a merge has conflicts and you want to cancel it.
 
 
