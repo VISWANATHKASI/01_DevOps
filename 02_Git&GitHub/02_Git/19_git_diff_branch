@@ -23,4 +23,7 @@ git log --oneline --left-right main...feature-login    --> Show commits unique t
                                                            > means the commit is unique to the right side (feature-login).
                                                            
 
-
+git log --oneline --graph --decorate --all     -->   --oneline  -> Displays each commit in a single line.
+                                                     --graph    -> Displays the commit history using an ASCII graph.
+                                                     --decorate -> Displays references (names) associated with commits.
+                                                     --all      -> you can see histories from other branches too, even if you are currently working on main
