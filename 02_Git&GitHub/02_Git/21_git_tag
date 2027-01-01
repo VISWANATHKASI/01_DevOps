@@ -1,1 +1,47 @@
 
+A Git tag is a reference that points to a specific commit.
+Tags are commonly used to mark software releases.
+
+
+git tag   --> to list all tags
+git tag -l "v1.*"     --> search for specific tag
+
+
+
+git tag release-v1    -->to add tag
+git tag release-v1 commit-id
+
+
+
+
+git tag -a v1.0.0 -m "First stable release"     --> An annotated tag is a full Git object containing additional information
+                                                    It stores: Tag name, Tagger information, Date , Tag message , Target commit
+
+git tag -a v1.0.0 c234567 -m "First stable release"     --> Create a tag on the specific commit
+
+
+
+git show v1.0.0                 --> View tag details
+git rev-parse v1.0.0            --> Find the commit referenced by a tag
+
+
+
+git switch -c maintenance-1.0 v1.0.0     --> to create a branch from specific tag
+
+
+
+git tag -d v1.0.0              --> This deletes the local tag. It does not delete the commit.
+
+
+
+Note: A normal git push does not automatically push every local tag. You can push an individual tag or all tags
+=====
+git push origin release-v1   --> to push tag to github
+git push origin --tags       --> this pushes all local tags that are not already available remotely.
+
+
+
+git push origin --delete v1.0.0     --> This deletes the tag from the remote repository. The local tag remains
+
+
+
