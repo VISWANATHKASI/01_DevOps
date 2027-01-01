@@ -10,3 +10,6 @@ git clone -b development https://github.com/username/repository.git    --> Clone
 
 
 git clone --branch development --single-branch https://github.com/username/repository.git   -->  --single-branch  --> Clone only that branch
+
+
+git clone --origin upstream https://github.com/username/repository.git       --> setting origin name upstream while cloning
