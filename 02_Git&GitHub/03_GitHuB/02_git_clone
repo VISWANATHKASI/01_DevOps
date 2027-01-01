@@ -1,0 +1,12 @@
+
+
+git clone https://github.com/username/repository.git     --> clone the project to local
+
+
+git clone https://github.com/username/repository.git myproject      --> Clone into a Specific Directory
+
+
+git clone -b development https://github.com/username/repository.git    --> Clone a Specific Branch
+
+
+git clone --branch development --single-branch https://github.com/username/repository.git   -->  --single-branch  --> Clone only that branch
