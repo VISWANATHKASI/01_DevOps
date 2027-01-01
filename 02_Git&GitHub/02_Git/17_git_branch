@@ -21,6 +21,9 @@ git checkout flm   --> to switch to branch
 git checkout -b flm   --> to create and switch to branch
 
 
+git checkout -b branch_name commit_id    --> to create branch from another branch with specific commit
+
+
 git merge flm      --> to merge changes from flm, we need to execute it in master branch to merge in master branch
 
 
