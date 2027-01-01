@@ -50,6 +50,11 @@ git checkout -b branch_name commit_id
 
 
 
+git branch --set-upstream-to=origin/main main     --> If the remote branch already exists, you can configure tracking 
+git branch -vv      --> to verify branch tracking
+
+
+
 git fetch --prune     --> It updates your local knowledge of the remote repository and removes references to remote branches that have been deleted from the remote.
 
 
