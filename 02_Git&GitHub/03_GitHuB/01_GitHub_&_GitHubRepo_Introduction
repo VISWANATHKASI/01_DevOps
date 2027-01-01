@@ -30,3 +30,53 @@ Types of GitHub repositories:
 2. private -> Only the owner and invited users with permission can access it.
 
 
+
+What is a remote repository?
+============================
+A remote repository is a Git repository hosted somewhere other than your local machine.
+
+Examples:
+- GitHub
+- GitLab
+- Bitbucket
+- A company's internal Git server
+
+
+
+What is origin?
+===============
+When you clone a repository:  git clone https://github.com/USERNAME/git-github-learning.git
+
+Git automatically creates a remote reference named: origin
+
+origin points to remote url : origin -> https://github.com/company/employee-app.git
+
+
+
+What is a remote URL?
+=====================
+A remote URL identifies where the remote repository is hosted.
+Git supports two common connection methods.
+
+1. HTTPS URL : https://github.com/USERNAME/employee-app.git
+
+HTTPS is commonly used for GitHub access.
+
+When authentication is required, GitHub uses supported authentication methods such as Personal Access Tokens (PATs) or credential managers. 
+Your normal GitHub account password is not accepted for Git operations over HTTPS.
+
+Account Verification: username & Personal access token (PAT)
+--------------------
+
+
+2. SSH URL : git@github.com:USERNAME/employee-app.git
+
+SH uses an SSH key pair to authenticate your computer with GitHub.
+
+Account Verification: Secret key & public key
+--------------------
+
+
+
+
+
