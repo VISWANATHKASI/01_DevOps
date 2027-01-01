@@ -30,6 +30,12 @@ git log --pretty=oneline  -2  -->full commit id and commit message of last 2 com
 git log --follow --all filename     --> to know no of commits for specific file
 
 
+git log --oneline --graph --decorate --all     -->   --oneline  -> Displays each commit in a single line.
+                                                     --graph    -> Displays the commit history using an ASCII graph.
+                                                     --decorate -> Displays references (names) associated with commits.
+                                                     --all      -> you can see histories from other branches too, even if you are currently working on main
+
+
 git log --stat    --> to see logs statistics
 
 
