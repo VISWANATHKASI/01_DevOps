@@ -30,7 +30,8 @@ git switch -c maintenance-1.0 v1.0.0     --> to create a branch from specific ta
 
 
 
-git tag -d v1.0.0              --> This deletes the local tag. It does not delete the commit.
+git tag -d v1.0.0                   --> This deletes the local tag. It does not delete the commit.
+git push origin --delete v1.0.0     --> This deletes the tag from the remote repository. The local tag remains
 
 
 
@@ -41,7 +42,6 @@ git push origin --tags       --> this pushes all local tags that are not already
 
 
 
-git push origin --delete v1.0.0     --> This deletes the tag from the remote repository. The local tag remains
 
 
 
