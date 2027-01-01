@@ -1,0 +1,54 @@
+
+
+git stash temporarily saves your uncommitted changes and cleans your working directory so that you can work on something else.
+
+
+Note: files must be tracked before stashing
+====
+
+git stash                --> Save changes
+git stash filename
+git stash push -m "WIP: new feature X"    -->stash with message
+
+
+-u : To stash untracked files too
+git stash -u
+git stash push -u -m "Save tracked and untracked changes"
+
+
+git stash -a     --> Include ignored files
+This includes:
+- Tracked changes.
+- Untracked files.
+- Ignored files.
+
+
+git stash push -m "Save login changes" -- login.py     --> Stash only selected files
+
+
+git stash list   --> to list the stash
+
+
+git stash apply             --> This restores the latest stash but keeps it in stash storage.
+git stash apply stash@{1}   --> This restores the selected stash but keeps it in stash storage.
+
+
+git stash pop               --> git stash apply + git stash drop  
+git stash pop  stash@{3} 
+
+
+
+git stash drop                 --> It removes a stash entry from your stash list
+git stash drop stash@{1}      -->it removes specific stash from list
+
+
+
+git stash clear    --> This removes all stash entries. Do not use it if you still need any saved work.
+
+
+git stash branch feature-recovery stash@{0}       --> Create a branch from a stash
+
+
+
+
+
