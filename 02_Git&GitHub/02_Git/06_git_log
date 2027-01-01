@@ -40,3 +40,18 @@ git log --stat    --> to see logs statistics
 
 
 git shortlog     --> to see commit messages only
+
+
+
+git log feature-login main --oneline   --> displays the combined commit history of both branches.
+
+
+git log main..feature-login --oneline   --> If you want commits in feature-login that are not in main
+
+
+git log feature-login..main --oneline   --> If you want commits in main that are not in feature-login
+
+
+git log --oneline --left-right main...feature-login    --> Show commits unique to either branch
+                                                           < means the commit is unique to the left side (main).
+                                                           > means the commit is unique to the right side (feature-login).
