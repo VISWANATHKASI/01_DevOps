@@ -1,0 +1,27 @@
+
+What is GitHub?
+===============
+GitHubGitHub is a cloud-based platform where developers store, manage, share and collaborate on Git repositories.
+
+Think about the following situation.
+
+You are developing an application on your Windows laptop.
+
+You create files, modify code and commit changes using Git.
+
+But what happens if:
+- Your laptop crashes?
+- Another developer needs your code?
+- You want to access your project from another computer?
+- Your team needs to collaborate on the same project?
+This is where GitHub helps.
+
+You can upload your Git repository to GitHub and access it from anywhere with appropriate permissions.
+
+
+
+What is a GitHub repository?
+============================
+A GitHub repository is an online location where your project files and Git version history are stored.
+
+
