@@ -1,0 +1,26 @@
+
+
+git diff main feature-login    --> Compare file changes between branches
+
+
+git diff --name-only main feature-login    --> Compare only filenames
+
+
+git diff --stat main feature-login   --> Show a summary of changed files
+
+
+git log feature-login main --oneline   --> displays the combined history of both branches.
+
+
+git log main..feature-login --oneline   --> If you want commits in feature-login that are not in main
+
+
+git log feature-login..main --oneline   --> If you want commits in main that are not in feature-login
+
+
+git log --oneline --left-right main...feature-login    --> Show commits unique to either branch
+                                                           < means the commit is unique to the left side (main).
+                                                           > means the commit is unique to the right side (feature-login).
+                                                           
+
+
