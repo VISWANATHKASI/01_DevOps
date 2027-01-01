@@ -4,3 +4,14 @@ git merge flm      --> to merge changes from flm, we need to execute it in maste
 
 
 
+git merge --no-ff feature-login      --> Prevent fast-forward merge
+
+
+
+git merge --ff-only feature-login    --> Allow only fast-forward merge
+
+
+
+git merge --abort    --> to cancel a merge
+
+
