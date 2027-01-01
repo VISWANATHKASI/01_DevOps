@@ -1,6 +1,6 @@
 
 
-git branch     --> to know current branches
+git branch     --> to know local current branches
 
 
 git branch -r    --> List only remote-tracking branches
