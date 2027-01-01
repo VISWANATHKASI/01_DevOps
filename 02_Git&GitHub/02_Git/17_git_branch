@@ -1,6 +1,7 @@
 
 
 git branch     --> to know local current branches
+Note: The * indicates the currently checked-out branch.
 
 
 git branch -r    --> List only remote-tracking branches
@@ -13,6 +14,9 @@ git branch flm   --> to create branch
 
 
 git branch -m old-name new-name    --> to rename branch
+
+
+git branch flm develop    --> you can create flm branch from develop branch
 
 
 git checkout flm   --> to switch to branch
@@ -30,9 +34,6 @@ git branch -d flm   --> to delete branch after merging changes to other branch
 
 
 git branch -D flm   --> to delete branch without merging changes to other branch (forcefully)
-
-
-git merge flm      --> to merge changes from flm, we need to execute it in master branch to merge in master branch
 
 
 
