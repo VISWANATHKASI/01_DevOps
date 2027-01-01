@@ -54,6 +54,9 @@ git branch --set-upstream-to=origin/main main     --> If the remote branch alrea
 git branch -vv      --> to verify branch tracking
 
 
+git branch --unset-upstream     --> Remove upstream configuration
+
+
 
 git fetch --prune     --> It updates your local knowledge of the remote repository and removes references to remote branches that have been deleted from the remote.
 
