@@ -20,6 +20,7 @@ git reset --hard HEAD~1        --> Moves the current branch to the specified ear
                                --> Resets tracked files in the working directory to match that commit.
                                --> Discards tracked staged and unstaged changes that are not present in the target commit.
 
+git reflog   --> to know commit id
 git reset --hard e4f5g6h    --> You can use the previous commit ID to recover the branch position
 
 
