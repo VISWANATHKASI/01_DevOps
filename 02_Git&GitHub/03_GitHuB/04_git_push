@@ -1,0 +1,7 @@
+
+git push origin main
+
+
+git push -u origin feature-login    -->  You need it only the first time you push a new branch (to establish its upstream tracking)
+                                         -u → Tells Git to remember the upstream tracking relationship (remote + branch).
+                                         After using -u → You don't need to specify origin and feature-login every time for future git push and git pull operations from that branch.
