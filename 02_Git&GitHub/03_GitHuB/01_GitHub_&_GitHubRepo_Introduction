@@ -25,3 +25,8 @@ What is a GitHub repository?
 A GitHub repository is an online location where your project files and Git version history are stored.
 
 
+Types of GitHub repositories:
+1. public  -> Other people can view and clone your project. Only authorized users can make changes.
+2. private -> Only the owner and invited users with permission can access it.
+
+
