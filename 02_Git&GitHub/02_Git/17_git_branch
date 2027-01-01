@@ -27,7 +27,7 @@ git checkout -b flm   --> to create and switch to branch
 git switch -c flm
 
 
-git checkout -b branch_name commit_id    --> to create branch from another branch with specific commit
+git checkout -b branch_name commit_id    --> to create branch with commit id
 
 
 git branch --merged    --> This lists local branches that are merged into the current branch.
