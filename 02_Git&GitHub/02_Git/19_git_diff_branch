@@ -3,13 +3,13 @@
 git diff main feature-login    --> Compare file changes between branches
 
 
-git diff --name-only main feature-login    --> Compare only filenames
+git diff --name-only main feature-login    --> Lists filenames whose contents differ between the two branches, including files that exist in one branch but not the other.
 
 
 git diff --stat main feature-login   --> Show a summary of changed files
 
 
-git log feature-login main --oneline   --> displays the combined history of both branches.
+git log feature-login main --oneline   --> displays the combined commit history of both branches.
 
 
 git log main..feature-login --oneline   --> If you want commits in feature-login that are not in main
