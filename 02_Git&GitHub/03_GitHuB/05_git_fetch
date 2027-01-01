@@ -7,9 +7,12 @@ git fetch origin
 git log main..origin/main --oneline       --> To inspect commits that exist on the remote-tracking branch but not on your local branch
 git diff main origin/main                 --> To compare file content:
 git diff --name-only main origin/main     --> To compare only changed filenames
+git merge origin/main                     --> to integrate If you are ready 
+
 
 
 git fetch --all    --> Fetch all remotes
+
 
 
 git fetch --prune origin   --> This fetches updates and removes stale remote-tracking references for branches deleted from the remote.
