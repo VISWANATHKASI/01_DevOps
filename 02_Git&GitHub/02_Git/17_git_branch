@@ -30,6 +30,12 @@ git switch -c flm
 git checkout -b branch_name commit_id    --> to create branch from another branch with specific commit
 
 
+git branch --merged    --> This lists local branches that are merged into the current branch.
+
+
+git branch --no-merged   --> Find branches not merged
+
+
 git branch -d flm   --> to delete branch after merging changes to other branch
 
 
