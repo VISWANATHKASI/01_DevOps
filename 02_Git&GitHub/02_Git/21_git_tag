@@ -7,10 +7,8 @@ git tag   --> to list all tags
 git tag -l "v1.*"     --> search for specific tag
 
 
-
 git tag release-v1    -->to add tag
 git tag release-v1 commit-id
-
 
 
 
@@ -39,6 +37,12 @@ Note: A normal git push does not automatically push every local tag. You can pus
 =====
 git push origin release-v1   --> to push tag to github
 git push origin --tags       --> this pushes all local tags that are not already available remotely.
+git push origin main --follow-tags      --> Push annotated tags along with branch updates
+
+
+
+git fetch --tags     --> Fetch tags from remote
+git ls-remote --tags origin    --> List remote tags
 
 
 
