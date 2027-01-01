@@ -28,6 +28,6 @@ git merge --abort    --> Attempts to cancel an ongoing merge.
 
 
 git merge --squash feature-login     --> combining multiple commits into one commit when merging, When a feature branch contains many small commits and the team wants one clean integration commit.
-
+git commit -m "Integrated login feature"
 
 
