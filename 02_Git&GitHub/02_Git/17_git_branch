@@ -36,6 +36,17 @@ git branch --merged    --> This lists local branches that are merged into the cu
 git branch --no-merged   --> Find branches not merged
 
 
+git branch -vv    --> Check tracking configuration
+
+
+git branch --set-upstream-to=origin/main main     --> If the remote branch already exists, you can configure tracking 
+git branch -vv      --> to verify branch tracking
+
+
+git branch --unset-upstream     --> removes the upstream tracking configuration only for your current local branch.
+
+
+
 git branch -d flm   --> to delete branch after merging changes to other branch
 
 
@@ -47,14 +58,6 @@ To restore the deleted branch:
 =============================
 git reflog
 git checkout -b branch_name commit_id
-
-
-
-git branch --set-upstream-to=origin/main main     --> If the remote branch already exists, you can configure tracking 
-git branch -vv      --> to verify branch tracking
-
-
-git branch --unset-upstream     --> removes the upstream tracking configuration only for your current local branch.
 
 
 
