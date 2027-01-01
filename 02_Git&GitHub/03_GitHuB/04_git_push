@@ -13,4 +13,4 @@ git branch -vv      --> to verify branch tracking
 
 
 
-git branch --unset-upstream     --> Remove upstream configuration
+git branch --unset-upstream     --> removes the upstream tracking configuration only for your current local branch.
