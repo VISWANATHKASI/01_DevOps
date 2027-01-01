@@ -10,3 +10,6 @@ git push -u origin feature-login    -->  You need it only the first time you pus
 
 git branch --set-upstream-to=origin/main main     --> If the remote branch already exists, you can configure tracking 
 git branch -vv      --> to verify branch tracking
+
+
+git branch --unset-upstream     --> Remove upstream configuration
