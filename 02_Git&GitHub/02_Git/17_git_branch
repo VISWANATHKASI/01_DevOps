@@ -1,6 +1,6 @@
 
 
-git branch     --> to know local current branches
+git branch     --> to know local = branches
 Note: The * indicates the currently checked-out branch.
 
 
@@ -41,3 +41,10 @@ To restore the deleted branch:
 =============================
 git reflog
 git checkout -b branch_name commit_id
+
+
+
+git fetch --prune     --> It updates your local knowledge of the remote repository and removes references to remote branches that have been deleted from the remote.
+
+
+git push origin --delete feature-login     --> To delete an actual branch on a remote server such as GitHub
